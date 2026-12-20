@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RepoPageView from '../components/RepoPageView.astro';
+import { getRepoProfiles, getEngineById, getPublicBenchmarks } from '../lib/spec-data';
+
+const profile = getRepoProfiles().magneto;
+const engineData = getEngineById('magneto');
+const benchmarks = getPublicBenchmarks().filter((b) => b.engine === 'magneto');
+---
+
+<Layout
+  title="Magneto — Native AMD RDNA 4 ROCm / HIP Inference Engine"
+  description={profile.summary}
+  activeNav="magneto"
+  accent={profile.accent}
+>
+  <RepoPageView profile={profile} engineData={engineData} benchmarks={benchmarks} />
+</Layout>

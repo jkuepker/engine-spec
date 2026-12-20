@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RepoPageView from '../components/RepoPageView.astro';
+import { getRepoProfiles, getEngineById, getPublicBenchmarks } from '../lib/spec-data';
+
+const profile = getRepoProfiles().dynamo;
+const engineData = getEngineById('dynamo');
+const benchmarks = getPublicBenchmarks().filter((b) => b.engine === 'dynamo');
+---
+
+<Layout
+  title="Dynamo — Native Apple Silicon Metal 4 & NAX Inference Engine"
+  description={profile.summary}
+  activeNav="dynamo"
+  accent={profile.accent}
+>
+  <RepoPageView profile={profile} engineData={engineData} benchmarks={benchmarks} />
+</Layout>

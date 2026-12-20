@@ -1,0 +1,250 @@
+---
+import type { RepoProfile, PublicBenchmark, EngineEntry } from '../lib/spec-data';
+import { sanitizePublicText } from '../lib/spec-data';
+
+interface Props {
+  profile: RepoProfile;
+  engineData?: EngineEntry;
+  benchmarks?: PublicBenchmark[];
+  extraModules?: Array<{ target: string; path: string; role: string }>;
+}
+
+const { profile, engineData, benchmarks = [], extraModules = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const maxTok = Math.max(...benchmarks.map((b) => b.tokPerSec), 1);
+const codeId = `build-cmd-${profile.id}`;
+---
+
+<section class="hero-glow" style="padding:56px 0 40px;border-bottom:1px solid var(--border);">
+  <div class="container">
+    <span
+      class="eyebrow"
+      style={`color:${profile.accent};border-color:${profile.accent}55;background:${profile.accentSoft};`}
+    >
+      <span class="dot" style={`background:${profile.accent}`}></span>
+      {profile.badge}
+    </span>
+
+    <h1 style="font-size:clamp(2.2rem,4.6vw,3.45rem);margin-top:16px;max-width:860px;">
+      {profile.name}
+    </h1>
+    <p style="font-size:clamp(1.08rem,1.8vw,1.3rem);color:var(--text-1);margin:12px 0 0;max-width:760px;">
+      {profile.tagline}
+    </p>
+    <p style="color:var(--text-2);margin:14px 0 0;max-width:760px;font-size:0.98rem;">
+      {profile.summary}
+    </p>
+
+    <div class="btn-row">
+      <a
+        class="btn btn-primary"
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View {profile.name} on GitHub ↗
+      </a>
+      <a class="btn btn-secondary" href={`${base}spec/`}>
+        Open Live Parity Matrix
+      </a>
+      {profile.id !== 'armature' && (
+        <a class="btn btn-secondary" href={`${base}armature/`}>
+          Shared Armature Core
+        </a>
+      )}
+    </div>
+
+    <div class="grid-4" style="margin-top:34px;">
+      {profile.heroStats.map((s) => (
+        <div class="stat-card">
+          <div class="stat-value" style={`color:${profile.accent};`}>{s.value}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Architecture</span>
+        <h2 class="section-title">Engineering Pillars</h2>
+        <p class="section-sub">
+          <span class="mono" style="font-size:0.84rem;color:var(--text-1);">{profile.hardware}</span>
+          <span style="margin:0 8px;color:var(--text-3);">·</span>
+          <span>{profile.language}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      {profile.pillars.map((p) => (
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <h3 style="font-size:1.15rem;">{p.title}</h3>
+            {p.metric && (
+              <span
+                class="pill"
+                style={`color:${profile.accent};border-color:${profile.accent}44;background:${profile.accentSoft};`}
+              >
+                {p.metric}
+              </span>
+            )}
+          </div>
+          <p style="margin:0;color:var(--text-2);font-size:0.93rem;">{p.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{extraModules.length > 0 && (
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Dependency Graph</span>
+          <h2 class="section-title">Zero-Cycle C++20 Module Layout</h2>
+          <p class="section-sub">
+            Link the umbrella target <code>armature::core</code> or cherry-pick individual static libraries.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>CMake Target</th>
+              <th>Path</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            {extraModules.map((m) => (
+              <tr>
+                <td><code style={`color:${profile.accent};font-weight:600;`}>{m.target}</code></td>
+                <td><code style="color:var(--text-2);">{m.path}</code></td>
+                <td style="color:var(--text-1);">{m.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+)}
+
+{benchmarks.length > 0 && (
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Verified Telemetry</span>
+          <h2 class="section-title">Benchmarks &amp; Accuracy Gates</h2>
+          <p class="section-sub">
+            Auto-populated directly from <code>engine-parity.yaml</code>—every measurement maps to an audited commit SHA.
+          </p>
+        </div>
+        <a class="btn btn-secondary" href={`${base}spec/`} style="padding:8px 14px;font-size:0.84rem;">
+          Full Cross-Engine Matrix →
+        </a>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        {benchmarks.map((b) => {
+          const pct = Math.max(12, Math.round((b.tokPerSec / maxTok) * 100));
+          return (
+            <div class="card" style="padding:20px 22px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-display);font-size:1.08rem;">{b.model}</strong>
+                  {b.gsm8k != null && (
+                    <span class="pill pill-pass">GSM8K {Math.round(b.gsm8k * 100)}%</span>
+                  )}
+                  {b.commit && (
+                    <span class="pill mono">@{b.commit}</span>
+                  )}
+                </div>
+                <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;" class="accent-text">
+                  {b.tokPerSec.toFixed(1)} <span style="font-size:0.82rem;color:var(--text-2);font-weight:500;">tok/s</span>
+                </div>
+              </div>
+
+              <div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.06);margin:12px 0 12px;overflow:hidden;">
+                <div style={`height:100%;width:${pct}%;border-radius:999px;background:${profile.accent};`} />
+              </div>
+
+              <p style="margin:0;color:var(--text-2);font-size:0.86rem;">{b.highlight}</p>
+
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+                {b.quants.slice(0, 5).map((q) => <span class="pill">{q}</span>)}
+                {b.drafters.slice(0, 4).map((d) => <span class="pill" style="color:var(--text-2);">spec: {d}</span>)}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="card">
+      <span class="eyebrow">Guarantees</span>
+      <h2 style="font-size:1.35rem;margin-top:12px;margin-bottom:16px;">Non-Negotiable Invariants</h2>
+      <ul style="margin:0;padding-left:18px;color:var(--text-1);display:flex;flex-direction:column;gap:10px;font-size:0.92rem;">
+        {profile.invariants.map((inv) => <li>{inv}</li>)}
+      </ul>
+
+      {engineData && (
+        <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.78rem;color:var(--text-2);">Armature Core Integration</span>
+            <span class="pill pill-pass">
+              {engineData.armature.status} · pin @{engineData.armature.pinned_sha}
+            </span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+            {engineData.armature.adopted_modules.map((m) => (
+              <span class="pill" style="color:#93c5fd;border-color:rgba(96,165,250,0.3);">armature::{m}</span>
+            ))}
+          </div>
+          <p style="margin:10px 0 0;font-size:0.82rem;color:var(--text-2);">
+            {sanitizePublicText(engineData.armature.notes)}
+          </p>
+        </div>
+      )}
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+      <div>
+        <span class="eyebrow">Quickstart</span>
+        <h2 style="font-size:1.35rem;margin-top:12px;margin-bottom:14px;">Build &amp; Verify</h2>
+        <div class="code-block">
+          <div class="code-header">
+            <span>shell · zero-warning release build</span>
+            <button type="button" class="copy-btn" data-copy-target={codeId}>Copy</button>
+          </div>
+          <pre><code id={codeId}>{profile.buildCmd}</code></pre>
+        </div>
+      </div>
+
+      <div>
+        <div class="mono" style="font-size:0.76rem;color:var(--text-2);margin-bottom:8px;">
+          Targets &amp; Binaries
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          {profile.servingBinaries.map((bin) => (
+            <span class="pill" style={`color:${profile.accent};border-color:${profile.accent}44;`}>{bin}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

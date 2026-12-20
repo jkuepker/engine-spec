@@ -1,0 +1,405 @@
+---
+interface NodeData {
+  id: 'armature' | 'stator' | 'dynamo' | 'magneto' | 'engine-spec';
+  name: string;
+  role: string;
+  hardware: string;
+  accent: string;
+  highlight: string;
+  summary: string;
+  href: string;
+  github: string;
+  tags: string[];
+}
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const nodes: NodeData[] = [
+  {
+    id: 'armature',
+    name: 'Armature',
+    role: 'Shared Pure-C++20 CPU Core',
+    hardware: 'macOS (Clang) & Linux (GCC/Clang) · Zero GPU Headers',
+    accent: '#60a5fa',
+    highlight: '~36,000 duplicated LOC removed across 3 GPU backends',
+    summary:
+      'Owns everything that does not belong in a GPU kernel: OpenAI SSE HTTP server, Prometheus telemetry, pluggable tokenizers/templates/parsers, prefix cache & scheduler, DP router, and frozen binary format metadata.',
+    href: `${base}armature/`,
+    github: 'https://github.com/jkuepker/armature',
+    tags: ['headers', 'platform', 'tokenizer', 'cache', 'runtime', 'server', 'format'],
+  },
+  {
+    id: 'stator',
+    name: 'Stator',
+    role: 'NVIDIA Blackwell CUDA Engine',
+    hardware: 'DGX Spark (GB10 sm_121a) + 2× TP over ConnectX-7 RoCEv2',
+    accent: '#34d399',
+    highlight: '163.4 tok/s BetterBench · 98% GSM8K-50 · 0 nvcc warnings',
+    summary:
+      'Pure C++20 + CUDA/PTX/CUTLASS engine with warp-level Blackwell FP4/FP8 MMA, filename-enforced IEEE-strict decode vs. fast-math prefill, CUDA graphs, and multi-node RoCEv2 tensor parallelism.',
+    href: `${base}stator/`,
+    github: 'https://github.com/jkuepker/stator',
+    tags: ['sm_121a', 'mxf4nvf4', 'ConnectX-7 RoCE', 'DFlash-2', 'IEEE-strict'],
+  },
+  {
+    id: 'dynamo',
+    name: 'Dynamo',
+    role: 'Apple Silicon Metal 4 / NAX Engine',
+    hardware: 'Apple Silicon (M5 Max · Unified Memory + Metal 4.0/4.1)',
+    accent: '#38bdf8',
+    highlight: '153.7 tok/s DynamoQ · 0-bit golden-dump parity · 0 ms JIT',
+    summary:
+      'Pure C++20 / Objective-C++20 + offline-compiled .metallib kernels using mpp::tensor_ops NAX. Zero Python, zero MLX, zero runtime shader compilation, and direct F_NOCACHE SSD prefix caching.',
+    href: `${base}dynamo/`,
+    github: 'https://github.com/jkuepker/dynamo',
+    tags: ['Metal 4.0', 'NAX', '.metallib', 'DynamoQ / FITQ', '0-bit golden'],
+  },
+  {
+    id: 'magneto',
+    name: 'Magneto',
+    role: 'AMD RDNA 4 ROCm / HIP Engine',
+    hardware: '2× AMD Radeon AI PRO R9700 (gfx1201 · PCIe Gen5 P2P)',
+    accent: '#fb7185',
+    highlight: '312.1 tok/s BetterBench (TP=2) · PRIV=0 VSP=0 SSP=0',
+    summary:
+      'Discrete-VRAM C++20 + ROCm/HIP engine enforcing zero register spills across 100% of kernels, explicit pread weight streaming, wave32 IEEE-strict decode + FP8/BF16 WMMA prefill, and multi-GPU P2P.',
+    href: `${base}magneto/`,
+    github: 'https://github.com/jkuepker/magneto',
+    tags: ['gfx1201', 'PRIV=0 VSP=0 SSP=0', 'pread streaming', 'BF16/FP8 WMMA', 'TP=2 P2P'],
+  },
+  {
+    id: 'engine-spec',
+    name: 'Engine-Spec',
+    role: 'Cross-Engine Contracts & Verification',
+    hardware: 'Zero-Dependency Python 3 Stdlib Runners + YAML Parity Matrix',
+    accent: '#fbbf24',
+    highlight: '8/8 OpenAI/CLI gates PASS · 5 runners · 18 unit tests',
+    summary:
+      'Keeps every engine honest with a single machine-readable parity matrix, consolidated per-model math contracts, Do-Not-Retry engineering lessons, and T=0 / KL21 / golden / HTTP contract runners.',
+    href: `${base}spec/`,
+    github: 'https://github.com/jkuepker/engine-spec',
+    tags: ['engine-parity.yaml', 'contract_check', 't0_parity', 'kl21_gate', 'golden_compare'],
+  },
+];
+---
+
+<div class="arch-shell">
+  <div class="arch-stage">
+    <svg
+      class="arch-svg"
+      viewBox="0 0 760 450"
+      role="img"
+      aria-label="Interactive architecture diagram connecting Armature core to Stator, Dynamo, Magneto, and Engine-Spec"
+    >
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="lineStator" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#34d399" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="lineDynamo" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="lineMagneto" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#fb7185" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="lineSpec" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.9" />
+        </linearGradient>
+      </defs>
+
+      <!-- Subtle concentric rings -->
+      <circle cx="380" cy="212" r="175" fill="none" stroke="rgba(255,255,255,0.045)" stroke-dasharray="4 6" />
+      <circle cx="380" cy="212" r="118" fill="none" stroke="rgba(96,165,250,0.09)" />
+      <circle cx="380" cy="212" r="96" fill="url(#coreGlow)" />
+
+      <!-- Connector paths -->
+      <path d="M 380 144 L 380 94" stroke="url(#lineStator)" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 464 232 C 515 248, 535 268, 565 286" stroke="url(#lineDynamo)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path d="M 296 232 C 245 248, 225 268, 195 286" stroke="url(#lineMagneto)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path d="M 380 280 L 380 356" stroke="url(#lineSpec)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+
+      <!-- Dashed verification arcs from engine-spec to GPU engines -->
+      <path d="M 280 392 C 185 392, 138 368, 138 342" stroke="rgba(251,191,36,0.28)" stroke-width="1.5" stroke-dasharray="3 5" fill="none" />
+      <path d="M 480 392 C 575 392, 622 368, 622 342" stroke="rgba(251,191,36,0.28)" stroke-width="1.5" stroke-dasharray="3 5" fill="none" />
+
+      <!-- Stator (Top) -->
+      <g class="arch-node" data-arch-node="stator" tabindex="0" role="button" aria-label="Inspect Stator">
+        <rect x="240" y="18" width="280" height="76" rx="14" class="node-bg" stroke="#34d399" />
+        <circle cx="262" cy="43" r="5" fill="#34d399" />
+        <text x="277" y="48" class="node-title">Stator</text>
+        <text x="502" y="47" text-anchor="end" class="node-chip" fill="#34d399">CUDA sm_121a</text>
+        <text x="262" y="72" class="node-sub">NVIDIA Blackwell · DGX Spark &amp; RoCE TP=2</text>
+      </g>
+
+      <!-- Armature (Center) -->
+      <g class="arch-node is-selected" data-arch-node="armature" tabindex="0" role="button" aria-label="Inspect Armature">
+        <rect x="272" y="144" width="216" height="136" rx="18" class="node-bg node-core" stroke="#60a5fa" />
+        <text x="380" y="174" text-anchor="middle" class="node-eyebrow" fill="#60a5fa">PURE C++20 CORE</text>
+        <text x="380" y="204" text-anchor="middle" class="node-title-lg">Armature</text>
+        <text x="380" y="228" text-anchor="middle" class="node-sub">HTTP/SSE · Metrics · Tokenizers</text>
+        <text x="380" y="246" text-anchor="middle" class="node-sub">Prefix Cache · Scheduler · Formats</text>
+        <text x="380" y="266" text-anchor="middle" class="node-chip" fill="#93c5fd">0 GPU Headers</text>
+      </g>
+
+      <!-- Magneto (Bottom Left) -->
+      <g class="arch-node" data-arch-node="magneto" tabindex="0" role="button" aria-label="Inspect Magneto">
+        <rect x="24" y="268" width="228" height="76" rx="14" class="node-bg" stroke="#fb7185" />
+        <circle cx="46" cy="293" r="5" fill="#fb7185" />
+        <text x="61" y="298" class="node-title">Magneto</text>
+        <text x="236" y="297" text-anchor="end" class="node-chip" fill="#fb7185">HIP gfx1201</text>
+        <text x="46" y="322" class="node-sub">AMD RDNA 4 · Zero-Spill WMMA</text>
+      </g>
+
+      <!-- Dynamo (Bottom Right) -->
+      <g class="arch-node" data-arch-node="dynamo" tabindex="0" role="button" aria-label="Inspect Dynamo">
+        <rect x="508" y="268" width="228" height="76" rx="14" class="node-bg" stroke="#38bdf8" />
+        <circle cx="530" cy="293" r="5" fill="#38bdf8" />
+        <text x="545" y="298" class="node-title">Dynamo</text>
+        <text x="720" y="297" text-anchor="end" class="node-chip" fill="#38bdf8">Metal 4 / NAX</text>
+        <text x="530" y="322" class="node-sub">Apple Silicon · Offline .metallib</text>
+      </g>
+
+      <!-- Engine-Spec (Bottom Center) -->
+      <g class="arch-node" data-arch-node="engine-spec" tabindex="0" role="button" aria-label="Inspect Engine-Spec">
+        <rect x="268" y="356" width="224" height="72" rx="14" class="node-bg" stroke="#fbbf24" />
+        <circle cx="290" cy="381" r="5" fill="#fbbf24" />
+        <text x="305" y="386" class="node-title">Engine-Spec</text>
+        <text x="476" y="385" text-anchor="end" class="node-chip" fill="#fbbf24">8/8 Gates</text>
+        <text x="290" y="410" class="node-sub">Parity Matrix · KL21 · T=0 Runners</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="arch-inspector" id="arch-inspector" data-nodes={JSON.stringify(nodes)}>
+    <div class="inspector-top">
+      <span class="pill" id="insp-role" style="color:#60a5fa;border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.12);">
+        Shared Pure-C++20 CPU Core
+      </span>
+      <span class="mono" style="font-size:0.74rem;color:var(--text-3);">Click any node</span>
+    </div>
+
+    <h3 id="insp-name" style="font-size:1.65rem;margin-top:12px;">Armature</h3>
+    <p id="insp-hw" class="mono" style="margin:6px 0 0;font-size:0.78rem;color:var(--text-2);">
+      macOS (Clang) &amp; Linux (GCC/Clang) · Zero GPU Headers
+    </p>
+
+    <div class="insp-highlight" id="insp-highlight">
+      ~36,000 duplicated LOC removed across 3 GPU backends
+    </div>
+
+    <p id="insp-summary" style="margin:12px 0 0;color:var(--text-1);font-size:0.92rem;">
+      Owns everything that does not belong in a GPU kernel: OpenAI SSE HTTP server, Prometheus telemetry, pluggable tokenizers/templates/parsers, prefix cache &amp; scheduler, DP router, and frozen binary format metadata.
+    </p>
+
+    <div class="insp-tags" id="insp-tags">
+      {nodes[0].tags.map((t) => <span class="pill">{t}</span>)}
+    </div>
+
+    <div class="btn-row" style="margin-top:20px;">
+      <a id="insp-page" class="btn btn-primary" href={nodes[0].href} style="padding:9px 15px;font-size:0.86rem;">
+        Explore Armature →
+      </a>
+      <a
+        id="insp-github"
+        class="btn btn-secondary"
+        href={nodes[0].github}
+        target="_blank"
+        rel="noopener noreferrer"
+        style="padding:9px 15px;font-size:0.86rem;"
+      >
+        GitHub Repo ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .arch-shell {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .arch-stage {
+    background: rgba(10, 14, 22, 0.85);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .arch-svg {
+    width: 100%;
+    height: auto;
+    max-width: 760px;
+    overflow: visible;
+  }
+
+  .arch-node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .node-bg {
+    fill: rgba(13, 18, 29, 0.96);
+    stroke-width: 1.6;
+    stroke-opacity: 0.52;
+    transition: stroke-opacity 160ms ease, fill 160ms ease, filter 160ms ease;
+  }
+
+  .node-core {
+    fill: rgba(14, 23, 39, 0.98);
+    stroke-width: 2;
+  }
+
+  .arch-node:hover .node-bg,
+  .arch-node:focus-visible .node-bg,
+  .arch-node.is-selected .node-bg {
+    fill: rgba(20, 29, 46, 0.98);
+    stroke-opacity: 1;
+    stroke-width: 2.4;
+    filter: drop-shadow(0 0 14px rgba(96, 165, 250, 0.25));
+  }
+
+  .node-title {
+    fill: #f8fafc;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .node-title-lg {
+    fill: #f8fafc;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .node-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .node-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .node-sub {
+    fill: #94a3b8;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+  }
+
+  .arch-inspector {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .inspector-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .insp-highlight {
+    margin-top: 16px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-0);
+  }
+
+  .insp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .arch-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const inspector = document.getElementById('arch-inspector');
+    if (!inspector) return;
+    const nodes = JSON.parse(inspector.dataset.nodes || '[]');
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+
+    const elRole = document.getElementById('insp-role');
+    const elName = document.getElementById('insp-name');
+    const elHw = document.getElementById('insp-hw');
+    const elHigh = document.getElementById('insp-highlight');
+    const elSum = document.getElementById('insp-summary');
+    const elTags = document.getElementById('insp-tags');
+    const elPage = document.getElementById('insp-page');
+    const elGh = document.getElementById('insp-github');
+
+    const svgNodes = document.querySelectorAll('[data-arch-node]');
+
+    function select(id) {
+      const n = byId[id];
+      if (!n) return;
+      svgNodes.forEach((g) => g.classList.toggle('is-selected', g.dataset.archNode === id));
+      elRole.textContent = n.role;
+      elRole.style.color = n.accent;
+      elRole.style.borderColor = `${n.accent}66`;
+      elRole.style.background = `${n.accent}1f`;
+      elName.textContent = n.name;
+      elHw.textContent = n.hardware;
+      elHigh.textContent = n.highlight;
+      elHigh.style.borderColor = `${n.accent}44`;
+      elSum.textContent = n.summary;
+      elTags.innerHTML = '';
+      n.tags.forEach((t) => {
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = t;
+        elTags.appendChild(span);
+      });
+      elPage.textContent = `Explore ${n.name} →`;
+      elPage.setAttribute('href', n.href);
+      elGh.setAttribute('href', n.github);
+    }
+
+    svgNodes.forEach((g) => {
+      g.addEventListener('click', () => select(g.dataset.archNode));
+      g.addEventListener('mouseenter', () => select(g.dataset.archNode));
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select(g.dataset.archNode);
+        }
+      });
+    });
+  })();
+</script>

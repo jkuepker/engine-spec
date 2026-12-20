@@ -1,0 +1,489 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  getRepoProfiles,
+  loadParityMatrix,
+  loadApiContractHtml,
+  loadContracts,
+  PUBLIC_HARDWARE_SHORT,
+  sanitizePublicText,
+} from '../lib/spec-data';
+
+const profile = getRepoProfiles()['engine-spec'];
+const matrix = loadParityMatrix();
+const apiContractHtml = loadApiContractHtml();
+const contracts = loadContracts();
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+function statusPillClass(status: string): string {
+  switch (status) {
+    case 'supported':
+    case 'pass':
+    case 'adopted':
+      return 'pill-pass';
+    case 'in_progress':
+    case 'partial':
+      return 'pill-progress';
+    case 'planned':
+      return 'pill-planned';
+    default:
+      return 'pill-na';
+  }
+}
+
+function statusLabel(status: string): string {
+  return status.replace(/_/g, ' ');
+}
+
+const runnerCards = [
+  {
+    name: 'contract_check.py',
+    desc: 'Audits live OpenAI /v1/models, /v1/chat/completions (non-stream, SSE, enable_thinking=false), /slots, /server_info, and strict /metrics vllm:spec_decode_* omission.',
+    cmd: 'python3 runners/contract_check.py --url http://127.0.0.1:8080 --spec-method off',
+  },
+  {
+    name: 't0_parity.py',
+    desc: 'Executes golden-prompts.jsonl at temperature=0 across two endpoints or saved snapshots, pinpointing the exact first divergence index.',
+    cmd: 'python3 runners/t0_parity.py --baseline-url http://127.0.0.1:8080 --candidate-url http://127.0.0.1:8081',
+  },
+  {
+    name: 'kl21_gate.py',
+    desc: 'Computes sparse top-K KL21 divergence and enforces zero nonfinite logprobs (NaN / Inf / overflow) on prompt_logprobs captures.',
+    cmd: 'python3 runners/kl21_gate.py --reference ref_kl21.json --candidate cand_kl21.json',
+  },
+  {
+    name: 'golden_compare.py',
+    desc: 'Compares JSON or raw binary (f32/f16/bf16/i32/u32/i64/u8) golden-dump logits in bitwise --exact-0bit or float tolerance modes.',
+    cmd: 'python3 runners/golden_compare.py --reference ref.json --candidate cand.json --exact-0bit',
+  },
+  {
+    name: 'validate_matrix.py',
+    desc: 'Validates engine-parity.yaml schema, cell key parity, and live repository HEAD / submodule SHA drift with pure Python 3 stdlib.',
+    cmd: 'python3 runners/validate_matrix.py --live-repos',
+  },
+];
+---
+
+<Layout
+  title="Engine-Spec — Cross-Engine Parity Matrix & Contracts"
+  description={profile.summary}
+  activeNav="spec"
+  accent={profile.accent}
+>
+  <!-- HERO -->
+  <section class="hero-glow" style="padding:56px 0 40px;border-bottom:1px solid var(--border);">
+    <div class="container">
+      <span
+        class="eyebrow"
+        style={`color:${profile.accent};border-color:${profile.accent}55;background:${profile.accentSoft};`}
+      >
+        <span class="dot" style={`background:${profile.accent}`}></span>
+        {profile.badge} · Updated {matrix.updated_at}
+      </span>
+
+      <h1 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin-top:16px;max-width:880px;">
+        Cross-Engine Parity &amp; Specification
+      </h1>
+      <p style="font-size:clamp(1.04rem,1.6vw,1.22rem);color:var(--text-1);margin:12px 0 0;max-width:780px;">
+        {profile.summary}
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href={profile.github} target="_blank" rel="noopener noreferrer">
+          View engine-spec on GitHub ↗
+        </a>
+        <a class="btn btn-secondary" href="#parity-matrix">Jump to Parity Matrix</a>
+        <a class="btn btn-secondary" href="#contracts">Model Math Contracts</a>
+        <a class="btn btn-secondary" href="#runners">Validation Runners</a>
+      </div>
+
+      <div class="grid-4" style="margin-top:34px;">
+        {profile.heroStats.map((s) => (
+          <div class="stat-card">
+            <div class="stat-value" style={`color:${profile.accent};`}>{s.value}</div>
+            <div class="stat-label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ARMATURE ADOPTION MATRIX -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Shared Core Alignment</span>
+          <h2 class="section-title">Armature Adoption Across All Three GPU Engines</h2>
+          <p class="section-sub">
+            Live status parsed from <code>engine-parity.yaml</code>—every engine pins <code>third_party/armature</code> and exposes identical HTTP/SSE &amp; Prometheus semantics.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Engine</th>
+              <th>Hardware Target</th>
+              <th>Status</th>
+              <th>Pinned Armature</th>
+              <th>Engine Commit</th>
+              <th>Adopted Modules</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matrix.engines.map((eng) => {
+              const color =
+                eng.id === 'stator' ? 'var(--stator)' : eng.id === 'dynamo' ? 'var(--dynamo)' : 'var(--magneto)';
+              return (
+                <tr>
+                  <td>
+                    <a href={`${base}${eng.id}/`} style={`font-family:var(--font-display);font-weight:700;color:${color};`}>
+                      {eng.name} →
+                    </a>
+                  </td>
+                  <td style="color:var(--text-1);">{PUBLIC_HARDWARE_SHORT[eng.id]}</td>
+                  <td><span class:list={['pill', statusPillClass(eng.armature.status)]}>{eng.armature.status}</span></td>
+                  <td><code class="mono" style="color:#93c5fd;">{eng.armature.pinned_sha ?? '—'}</code></td>
+                  <td><code class="mono" style="color:var(--text-1);">{eng.armature.engine_commit ?? '—'}</code></td>
+                  <td>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                      {eng.armature.adopted_modules.map((m) => (
+                        <span class="pill" style="font-size:0.69rem;">{m}</span>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL PARITY MATRIX -->
+  <section class="section-sm" id="parity-matrix">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Capability &amp; Speed Matrix</span>
+          <h2 class="section-title">Verified Cross-Engine Parity Matrix</h2>
+          <p class="section-sub">
+            Models change over time—this table regenerates automatically whenever <code>engine-parity.yaml</code> is updated.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Architecture</th>
+              <th style="color:var(--stator);">Stator (CUDA)</th>
+              <th style="color:var(--dynamo);">Dynamo (Metal 4)</th>
+              <th style="color:var(--magneto);">Magneto (ROCm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matrix.models.map((m) => (
+              <tr>
+                <td>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:0.98rem;">{m.display_name}</div>
+                  <div class="mono" style="font-size:0.74rem;color:var(--text-3);margin-top:2px;">{m.id}</div>
+                </td>
+                {(['stator', 'dynamo', 'magneto'] as const).map((engId) => {
+                  const cell = m.cells[engId];
+                  return (
+                    <td>
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span class:list={['pill', statusPillClass(cell.status)]}>{statusLabel(cell.status)}</span>
+                        {cell.betterbench_tok_s != null && (
+                          <span class="mono" style="font-weight:700;font-size:0.86rem;color:var(--text-0);">
+                            {cell.betterbench_tok_s.toFixed(1)} tok/s
+                          </span>
+                        )}
+                        {cell.gsm8k != null && (
+                          <span class="pill pill-pass" style="font-size:0.68rem;">
+                            GSM8K {Math.round(cell.gsm8k * 100)}%
+                          </span>
+                        )}
+                      </div>
+                      {cell.quants.length > 0 && (
+                        <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);">
+                          Quants: {cell.quants.slice(0, 4).join(', ')}{cell.quants.length > 4 ? ` +${cell.quants.length - 4}` : ''}
+                        </div>
+                      )}
+                      {cell.drafters.length > 0 && (
+                        <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);">
+                          Spec: {cell.drafters.slice(0, 3).join(', ')}{cell.drafters.length > 3 ? ` +${cell.drafters.length - 3}` : ''}
+                        </div>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- API & CLI SURFACE MATRIX -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Serving Contract</span>
+          <h2 class="section-title">OpenAI HTTP, Prometheus &amp; CLI Compliance</h2>
+          <p class="section-sub">
+            Clients, evaluators, and routers can swap between Stator, Dynamo, and Magneto without changing a single request payload.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Endpoint / Flag</th>
+              <th>Kind</th>
+              <th>Stator</th>
+              <th>Dynamo</th>
+              <th>Magneto</th>
+              <th>Contract Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matrix.api_surface.map((row) => (
+              <tr>
+                <td><code style="font-weight:600;color:var(--text-0);">{row.contract}</code></td>
+                <td><span class="pill">{row.kind}</span></td>
+                <td><span class:list={['pill', statusPillClass(row.cells.stator)]}>{row.cells.stator}</span></td>
+                <td><span class:list={['pill', statusPillClass(row.cells.dynamo)]}>{row.cells.dynamo}</span></td>
+                <td><span class:list={['pill', statusPillClass(row.cells.magneto)]}>{row.cells.magneto}</span></td>
+                <td style="color:var(--text-2);font-size:0.84rem;">{sanitizePublicText(row.notes)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDATION RUNNERS -->
+  <section class="section-sm" id="runners">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Automated Gates</span>
+          <h2 class="section-title">Zero-Dependency Python Validation Runners</h2>
+          <p class="section-sub">
+            Pure Python 3.9+ stdlib executables (no pip install required) backed by an offline 18-test <code>unittest</code> suite.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        {runnerCards.map((r, idx) => (
+          <div class="card" style="padding:20px 22px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+              <h3 class="mono" style="font-size:1.02rem;color:var(--spec);">runners/{r.name}</h3>
+              <span class="pill">stdlib only</span>
+            </div>
+            <p style="margin:0 0 12px;color:var(--text-2);font-size:0.9rem;">{r.desc}</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>CLI usage</span>
+                <button type="button" class="copy-btn" data-copy-target={`runner-cmd-${idx}`}>Copy</button>
+              </div>
+              <pre><code id={`runner-cmd-${idx}`}>{r.cmd}</code></pre>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PER-MODEL MATH CONTRACTS (TABBED) -->
+  <section class="section" id="contracts">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Math Specifications</span>
+          <h2 class="section-title">Consolidated Per-Model Math &amp; Serving Contracts</h2>
+          <p class="section-sub">
+            Rendered directly from <code>contracts/*.md</code> at build time.
+          </p>
+        </div>
+      </div>
+
+      <div class="contract-tabs" id="contract-tabs" role="tablist" aria-label="Model contracts">
+        {contracts.map((c, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['contract-tab', { 'is-active': idx === 0 }]}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-tab={c.slug}
+          >
+            <strong>{c.slug}</strong>
+            <span>{c.subtitle}</span>
+          </button>
+        ))}
+      </div>
+
+      {contracts.map((c, idx) => (
+        <div
+          class="card contract-panel"
+          role="tabpanel"
+          data-panel={c.slug}
+          style={idx === 0 ? '' : 'display:none;'}
+        >
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;">
+            <div>
+              <h3 style="font-size:1.35rem;">{c.title}</h3>
+              <div class="mono" style="font-size:0.78rem;color:var(--text-2);margin-top:4px;">contracts/{c.slug}.md</div>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href={`https://github.com/jkuepker/engine-spec/blob/main/contracts/${c.slug}.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="padding:7px 13px;font-size:0.8rem;"
+            >
+              Source on GitHub ↗
+            </a>
+          </div>
+          <div class="prose" set:html={c.html} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SHARED LESSONS -->
+  <section class="section-sm" id="lessons">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Institutional Memory</span>
+          <h2 class="section-title">Cross-Engine Lessons &amp; Do-Not-Retry Registry</h2>
+          <p class="section-sub">
+            Measured dead ends and architectural traps captured from live profiling so peer GPU backends never repeat failed experiments.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        {matrix.shared_lessons.map((lesson) => (
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class:list={['pill', lesson.do_not_retry ? 'pill-warn' : 'pill-pass']}>
+                {lesson.do_not_retry ? 'Do Not Retry' : 'Proven Win'}
+              </span>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-2);">{lesson.engines.join(' · ')}</span>
+            </div>
+            <h3 style="font-size:1.05rem;line-height:1.3;">{lesson.title}</h3>
+            <p style="margin:0;color:var(--text-2);font-size:0.88rem;">{sanitizePublicText(lesson.summary)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- API CONTRACT REFERENCE -->
+  <section class="section">
+    <div class="container">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <span class="eyebrow">api-contract.md</span>
+          <a
+            class="mono"
+            style="font-size:0.78rem;color:var(--spec);"
+            href="https://github.com/jkuepker/engine-spec/blob/main/api-contract.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View raw Markdown on GitHub ↗
+          </a>
+        </div>
+        <div class="prose" set:html={apiContractHtml} />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contract-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .contract-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    cursor: pointer;
+    text-align: left;
+    transition: all 150ms ease;
+  }
+
+  .contract-tab strong {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-0);
+  }
+
+  .contract-tab span {
+    font-size: 0.74rem;
+    color: var(--text-3);
+  }
+
+  .contract-tab:hover {
+    border-color: var(--border-strong);
+  }
+
+  .contract-tab.is-active {
+    border-color: rgba(251, 191, 36, 0.55);
+    background: rgba(251, 191, 36, 0.08);
+  }
+
+  .contract-tab.is-active strong {
+    color: var(--spec);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const tabRoot = document.getElementById('contract-tabs');
+    const panels = document.querySelectorAll('.contract-panel');
+    if (!tabRoot) return;
+    tabRoot.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      const slug = btn.dataset.tab;
+      tabRoot.querySelectorAll('.contract-tab').forEach((t) => {
+        const active = t === btn;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        p.style.display = p.dataset.panel === slug ? '' : 'none';
+      });
+    });
+  })();
+</script>

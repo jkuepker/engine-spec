@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RepoPageView from '../components/RepoPageView.astro';
+import { getRepoProfiles } from '../lib/spec-data';
+
+const profile = getRepoProfiles().armature;
+
+const modules = [
+  {
+    target: 'armature_headers',
+    path: 'include/armature/*.hpp',
+    role: 'Pure C++20 public contracts only (Status, Engine, Tokenizer, Cache, DpRouter, Server, Format). Zero GPU, OS, or third-party headers.',
+  },
+  {
+    target: 'armature_platform',
+    path: 'src/platform/',
+    role: 'Tiny portable OS shims: kqueue (macOS) vs. epoll+eventfd (Linux), F_NOCACHE vs. O_DIRECT aligned direct I/O, and socket helpers.',
+  },
+  {
+    target: 'armature_tokenizer',
+    path: 'src/tokenizer/',
+    role: 'String-keyed pluggable tokenizers, BPE/Tekken/tiktoken loaders, pretokenizers, chat template renderers, streaming tool/reasoning parsers, and JSON schema grammar.',
+  },
+  {
+    target: 'armature_cache',
+    path: 'src/cache/',
+    role: 'Logical RadixTree prefix cache, continuous-batching Scheduler, SuffixAutomaton, AdaptiveSpecState, SsdStore, Blake3, KVPoolGeometry, and AlignedBuffer.',
+  },
+  {
+    target: 'armature_runtime',
+    path: 'src/runtime/',
+    role: 'Open string-keyed model/tokenizer/template/parser registries and multi-replica DpRouterEngine for DP=N serving.',
+  },
+  {
+    target: 'armature_server',
+    path: 'src/server/',
+    role: 'Non-blocking HTTP/1.1 + SSE server, OpenAI /v1/chat/completions & /v1/models, /slots, /server_info, and vllm:* Prometheus exposition.',
+  },
+  {
+    target: 'armature_format',
+    path: 'src/format/',
+    role: 'Frozen byte-exact STATOR01 / DYNAMO01 v1+v2 bundle headers, FITQ v1.0 containers, and safetensors metadata with pre-allocation bounds checks.',
+  },
+];
+---
+
+<Layout
+  title="Armature — Pure C++20 Shared CPU Serving Runtime"
+  description={profile.summary}
+  activeNav="armature"
+  accent={profile.accent}
+>
+  <RepoPageView profile={profile} extraModules={modules} />
+</Layout>

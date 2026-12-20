@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Site build outputs & dependencies (never commit build artifacts)
+site/node_modules/
+site/dist/
+site/.astro/
+.worktrees/
+
+# OS / Editor
+.DS_Store

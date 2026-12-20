@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RepoPageView from '../components/RepoPageView.astro';
+import { getRepoProfiles, getEngineById, getPublicBenchmarks } from '../lib/spec-data';
+
+const profile = getRepoProfiles().stator;
+const engineData = getEngineById('stator');
+const benchmarks = getPublicBenchmarks().filter((b) => b.engine === 'stator');
+---
+
+<Layout
+  title="Stator — Native NVIDIA Blackwell CUDA Inference Engine"
+  description={profile.summary}
+  activeNav="stator"
+  accent={profile.accent}
+>
+  <RepoPageView profile={profile} engineData={engineData} benchmarks={benchmarks} />
+</Layout>

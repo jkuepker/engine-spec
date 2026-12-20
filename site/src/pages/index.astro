@@ -1,0 +1,315 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import {
+  getRepoProfiles,
+  getPublicBenchmarks,
+  loadParityMatrix,
+  sanitizePublicText,
+} from '../lib/spec-data';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const profiles = getRepoProfiles();
+const matrix = loadParityMatrix();
+const benchmarks = getPublicBenchmarks();
+const maxTok = Math.max(...benchmarks.map((b) => b.tokPerSec), 1);
+
+const gpuEngines = [profiles.stator, profiles.dynamo, profiles.magneto];
+const apiAllPass = matrix.api_surface.filter(
+  (a) => a.cells.stator === 'pass' && a.cells.dynamo === 'pass' && a.cells.magneto === 'pass'
+).length;
+---
+
+<Layout
+  title="Armature Stack — Native C++20 GPU Inference Engines"
+  description="One pure-C++20 CPU serving core (Armature) powering native CUDA (Stator), Metal 4 (Dynamo), and ROCm/HIP (Magneto) LLM inference engines—verified under Engine-Spec."
+  activeNav="home"
+>
+  <!-- HERO -->
+  <section class="hero-glow" style="padding:72px 0 48px;border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="eyebrow" style="color:#93c5fd;border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.1);">
+          Zero Python · Zero GC · Native Silicon
+        </span>
+        <span class="pill pill-pass">
+          {apiAllPass}/{matrix.api_surface.length} Cross-Engine Contracts Passing
+        </span>
+      </div>
+
+      <h1 style="font-size:clamp(2.4rem,5.4vw,4.1rem);margin-top:20px;max-width:940px;letter-spacing:-0.04em;">
+        One C++20 serving core.<br />
+        <span style="background:linear-gradient(90deg,#34d399 0%,#38bdf8 50%,#fb7185 100%);-webkit-background-clip:text;background-clip:text;color:transparent;">
+          Three native GPU engines.
+        </span>
+      </h1>
+
+      <p style="font-size:clamp(1.04rem,1.6vw,1.22rem);color:var(--text-1);max-width:740px;margin:18px 0 0;">
+        <strong>Armature</strong> unifies HTTP/SSE serving, Prometheus telemetry, tokenizers, prefix caching, and binary format parsing in pure portable C++20—so <strong>Stator</strong> (NVIDIA Blackwell), <strong>Dynamo</strong> (Apple Silicon Metal 4), and <strong>Magneto</strong> (AMD RDNA 4) focus 100% on hand-tuned silicon kernels.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`${base}armature/`}>
+          Explore Armature Core →
+        </a>
+        <a class="btn btn-secondary" href={`${base}spec/`}>
+          Live Parity Matrix &amp; Benchmarks
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/jkuepker/engine-spec"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Engine-Spec on GitHub ↗
+        </a>
+      </div>
+
+      <!-- Proof strip -->
+      <div class="grid-4" style="margin-top:42px;">
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--magneto);">312.1 <span style="font-size:0.9rem;color:var(--text-2);">tok/s</span></div>
+          <div class="stat-label">Peak verified BetterBench decode throughput (TP=2)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--armature);">~36,000</div>
+          <div class="stat-label">Duplicated C++ lines eliminated via Armature</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--stator);">0 / 0</div>
+          <div class="stat-label">Compiler warnings (-Werror) &amp; HIP register spills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--spec);">{apiAllPass} / {matrix.api_surface.length}</div>
+          <div class="stat-label">OpenAI, Prometheus &amp; T=0 exactness gates passing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ARCHITECTURE SCHEMATIC -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">System Topology</span>
+          <h2 class="section-title">How the Five Repositories Fit Together</h2>
+          <p class="section-sub">
+            Zero GPU headers ever enter Armature. Zero serving boilerplate is duplicated inside Stator, Dynamo, or Magneto. Hover or click any component to inspect its boundary.
+          </p>
+        </div>
+      </div>
+
+      <ArchitectureDiagram />
+    </div>
+  </section>
+
+  <!-- GPU ENGINES SHOWCASE -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Native Backends</span>
+          <h2 class="section-title">Purpose-Built for Each Silicon Roofline</h2>
+          <p class="section-sub">
+            No lowest-common-denominator abstraction layer—every GPU engine speaks its vendor's native ISA, memory model, and matrix engine directly.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {gpuEngines.map((eng) => (
+          <a class="card card-interactive" href={`${base}${eng.href}`} style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+                <span class="pill" style={`color:${eng.accent};border-color:${eng.accent}44;background:${eng.accentSoft};`}>
+                  <span class="dot" style={`background:${eng.accent}`}></span>
+                  {eng.badge}
+                </span>
+              </div>
+              <h3 style="font-size:1.55rem;">{eng.name}</h3>
+              <p style="margin:10px 0 0;color:var(--text-2);font-size:0.9rem;">{eng.summary}</p>
+            </div>
+
+            <div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px;border-top:1px solid var(--border);margin-bottom:14px;">
+                {eng.heroStats.slice(0, 2).map((st) => (
+                  <div>
+                    <div style={`font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:${eng.accent};`}>
+                      {st.value}
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--text-2);line-height:1.3;">{st.label}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={`display:flex;align-items:center;justify-content:space-between;font-size:0.86rem;font-weight:600;color:${eng.accent};`}>
+                <span>Explore {eng.name} architecture</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED CORE & SPEC CARDS -->
+  <section class="section-sm">
+    <div class="container grid-2">
+      {[profiles.armature, profiles['engine-spec']].map((repo) => (
+        <a class="card card-interactive" href={`${base}${repo.href}`} style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <div>
+            <span class="pill" style={`color:${repo.accent};border-color:${repo.accent}44;background:${repo.accentSoft};`}>
+              <span class="dot" style={`background:${repo.accent}`}></span>
+              {repo.badge}
+            </span>
+            <h3 style="font-size:1.45rem;margin-top:12px;">{repo.name}</h3>
+            <p style="margin:10px 0 0;color:var(--text-2);font-size:0.92rem;">{repo.summary}</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);font-size:0.86rem;font-weight:600;">
+            <span style={`color:${repo.accent};`}>Open {repo.name} documentation →</span>
+            <span class="mono" style="font-size:0.76rem;color:var(--text-3);">jkuepker/{repo.id}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- LIVE BENCHMARK SNAPSHOT -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Verified Scoreboard</span>
+          <h2 class="section-title">Measured Throughput &amp; Quality Gates</h2>
+          <p class="section-sub">
+            Generated automatically from <code>engine-parity.yaml</code> (updated {matrix.updated_at}). Every bar reflects cooled standalone BetterBench tok/s paired with verified GSM8K accuracy.
+          </p>
+        </div>
+        <div class="filter-group" id="bench-filters" role="group" aria-label="Filter benchmarks by engine">
+          <button type="button" class="filter-btn is-active" data-filter="all">All Engines</button>
+          <button type="button" class="filter-btn" data-filter="magneto">Magneto</button>
+          <button type="button" class="filter-btn" data-filter="stator">Stator</button>
+          <button type="button" class="filter-btn" data-filter="dynamo">Dynamo</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;" id="bench-list">
+        {benchmarks.map((b) => {
+          const pct = Math.max(14, Math.round((b.tokPerSec / maxTok) * 100));
+          const color =
+            b.engine === 'magneto' ? 'var(--magneto)' : b.engine === 'stator' ? 'var(--stator)' : 'var(--dynamo)';
+          return (
+            <div class="card bench-row" data-engine={b.engine} style="padding:18px 22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span class="pill" style={`color:${color};border-color:color-mix(in srgb, ${color} 40%, transparent);`}>
+                    <span class="dot" style={`background:${color}`}></span>
+                    {b.engineLabel}
+                  </span>
+                  <strong style="font-family:var(--font-display);font-size:1.05rem;">{b.model}</strong>
+                  <span class="mono" style="font-size:0.76rem;color:var(--text-3);">{b.hardware}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  {b.gsm8k != null && (
+                    <span class="pill pill-pass">GSM8K {Math.round(b.gsm8k * 100)}%</span>
+                  )}
+                  <span style={`font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:${color};`}>
+                    {b.tokPerSec.toFixed(1)} <span style="font-size:0.78rem;color:var(--text-2);font-weight:500;">tok/s</span>
+                  </span>
+                </div>
+              </div>
+              <div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.06);margin:12px 0 10px;overflow:hidden;">
+                <div style={`height:100%;width:${pct}%;border-radius:999px;background:${color};`} />
+              </div>
+              <p style="margin:0;color:var(--text-2);font-size:0.84rem;">{b.highlight}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- HARD-WON LESSONS TEASER -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Engineering Discipline</span>
+          <h2 class="section-title">Hard-Won Cross-Silicon Lessons</h2>
+          <p class="section-sub">
+            We document decisive dead ends alongside wins so every GPU backend benefits from measured roofline reality.
+          </p>
+        </div>
+        <a class="btn btn-secondary" href={`${base}spec/#lessons`} style="padding:8px 14px;font-size:0.84rem;">
+          All {matrix.shared_lessons.length} Lessons →
+        </a>
+      </div>
+
+      <div class="grid-3">
+        {matrix.shared_lessons.slice(0, 3).map((lesson) => (
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="pill pill-warn">Do Not Retry</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-3);">{lesson.engines.join(' · ')}</span>
+            </div>
+            <h3 style="font-size:1.02rem;line-height:1.3;">{lesson.title}</h3>
+            <p style="margin:0;color:var(--text-2);font-size:0.86rem;">{sanitizePublicText(lesson.summary)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .filter-group {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+  }
+
+  .filter-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 140ms ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--text-0);
+  }
+
+  .filter-btn.is-active {
+    background: rgba(255, 255, 255, 0.11);
+    color: var(--text-0);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const group = document.getElementById('bench-filters');
+    const rows = document.querySelectorAll('#bench-list .bench-row');
+    if (!group) return;
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      const filter = btn.dataset.filter;
+      group.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      rows.forEach((row) => {
+        row.style.display = filter === 'all' || row.dataset.engine === filter ? '' : 'none';
+      });
+    });
+  })();
+</script>
