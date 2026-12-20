@@ -1,5 +1,11 @@
 schema_version: 1
-updated_at: "2026-12-19"
+updated_at: "2026-12-20"
+
+shared_runtimes:
+  - id: armature
+    repo_path: "/opt/code/armature"
+    remote_url: "https://github.com/jkuepker/armature.git"
+    head_sha: "d965d37"
 
 engines:
   - id: magneto
@@ -8,18 +14,42 @@ engines:
     host: "tatooine (2x R9700 gfx1201)"
     repo_path: "/opt/code/magneto"
     remote_url: "https://github.com/jkuepker/magneto.git"
+    armature:
+      status: adopted
+      submodule_path: "third_party/armature"
+      pinned_sha: "b2a34a5"
+      engine_commit: "8b9afb8"
+      last_verified: "2026-12-20"
+      adopted_modules: ["headers", "platform", "tokenizer", "cache", "server", "format"]
+      notes: "Phase 3 landed on main at a7077d3 (7/7 CPU ctest fleetq #20482, 12/12 GPU ctest on tatooine fleetq #20483, 0 warnings); retains models/qwen4/src/qwen4_chat.cpp for T=0 parity. Format adoption at 8b9afb8 adopts safetensors parser (7/7 ctest -L cpu on tatooine fleetq #20510; FITQ P31 packedrow + raw JSON SHA-256 verification retained in magneto pending armature_format extensions). Behind armature HEAD d965d37 only by STATE.md doc commit."
   - id: dynamo
     name: dynamo
     platform: "apple-metal"
     host: "endor/bespin (M5 Max Metal+NAX)"
     repo_path: "/opt/code/dynamo"
     remote_url: "https://github.com/jkuepker/dynamo.git"
+    armature:
+      status: adopted
+      submodule_path: "third_party/armature"
+      pinned_sha: "b2a34a5"
+      engine_commit: "24abe9d"
+      last_verified: "2026-12-20"
+      adopted_modules: ["headers", "platform", "tokenizer", "cache", "server", "format"]
+      notes: "Phase 2 landed on main at e33b695 (30/30 ctest fleetq #20460, QWEN4_GOLDEN_DUMP_IDENTICAL_0BIT fleetq #20468, live dynamo-serve smoke fleetq #20452, 0 warnings). Format adoption at 24abe9d adopts DYNAMO01 bundle + FITQ container (30/30 ctest on endor fleetq #20518, 0 warnings). Behind armature HEAD d965d37 only by STATE.md doc commit."
   - id: stator
     name: stator
     platform: "nvidia-cuda"
     host: "spark1+spark2 (2x GB10 CUDA+RoCEv2)"
     repo_path: "/opt/code/stator"
     remote_url: "https://github.com/jkuepker/stator.git"
+    armature:
+      status: adopted
+      submodule_path: "third_party/armature"
+      pinned_sha: "b2a34a5"
+      engine_commit: "a4697c7"
+      last_verified: "2026-12-20"
+      adopted_modules: ["headers", "platform", "tokenizer", "cache", "server", "format"]
+      notes: "Phase 1 landed on main at 1591b7b (62/63 passed, 1 skipped fleetq #20461, live stator-serve smoke fleetq #20488, 0 warnings); efc64b0 added Wave G10 docs on 7e22283 (25/25 mg_/collective_roce ctest, GSM8K 49/50 fleetq #20506). Format adoption at a4697c7 adopts STATOR01/DYNAMO01 bundle header/descriptor (62/63 passed, 0 failed, 1 expected skip on spark1 fleetq #20513, 0 warnings). Behind armature HEAD d965d37 only by STATE.md doc commit."
 
 models:
   - id: qwen4-35b-a3b
@@ -247,8 +277,8 @@ api_surface:
     cells:
       magneto: pass
       dynamo: pass
-      stator: partial
-    notes: "dynamo fixed Muse-Glimmer enable_thinking=false in 3ffa185; stator muse_glimmer_template.cpp still ignores it (3.5-5x latency hit)."
+      stator: pass
+    notes: "dynamo fixed Muse-Glimmer enable_thinking=false in 3ffa185; stator adopted armature muse_glimmer_template.cpp (verified live on spark1 in fleetq #20488 with muse-glimmer-1.5-30b-nvfp4.stator returning \"4\" and reasoning_tokens: 0)."
 
 shared_lessons:
   - id: magneto-p33-no-head-screen
