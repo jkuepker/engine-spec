@@ -39,22 +39,22 @@ models:
         status: supported
         quants: ["DynamoQ", "DynamoQ-Q4", "DynamoQ-v2", "FP8-Block128", "FITQ-5.00bpw"]
         drafters: ["mtp", "suffix+mtp", "suffix+dflash2", "nax-draft-16", "nd16-v2-litetree", "solospec"]
-        betterbench_tok_s: 153.7
+        betterbench_tok_s: 116.0
         gsm8k: 0.92
         last_verified: "2026-12-19"
         last_verified_commit: "d97ccb2"
         blockers: ["Disk space constraint: /dev/disk3s5 ~18 GiB free blocks Launch80 FITQ v1.0.3 (32.74 GB) and 3.20bpw (36.21 GB) staging"]
-        notes: "Phase V FITQ-5.00bpw suffix+dflash2 BB 116.0 (GSM8K 0.920 @ 143.2 tok/s); nd16-v2-litetree BB 112.1 (GSM8K 0.920 @ 135.8). DynamoQ nd16-v2 BB 153.7 (Phase U, GSM8K 1.000 @ 165.7)."
+        notes: "Phase V (d97ccb2) FITQ-5.00bpw suffix+dflash2 BB 116.0 (GSM8K 0.920 @ 143.2 tok/s); nd16-v2-litetree BB 112.1 (GSM8K 0.920 @ 135.8). Prior Phase U (13bbb4b) DynamoQ nd16-v2 BB 153.7 / GSM8K 1.000 @ 165.7."
       stator:
         status: supported
         quants: ["NVFP4", "FP8", "BF16"]
         drafters: ["mtp", "dflash2-nvfp4", "suffix+dflash2", "solospec"]
         betterbench_tok_s: 163.4
-        gsm8k: 0.96
+        gsm8k: null
         last_verified: "2026-12-19"
-        last_verified_commit: "32ee84b"
+        last_verified_commit: "0cdfe1a"
         blockers: []
-        notes: "v0.25.0 DFlash2 NVFP4 TP=2 BB 163.4 (upd p99 29.3ms, TTFT 66ms); v0.24.0 MTP TP=2 BB 167.9, GSM8K-50 0.960 (48/50). SoloSpec pilot merged (27.5 tok/s)."
+        notes: "v0.25.0 (0cdfe1a) DFlash2 NVFP4 TP=2 BB 163.4 (upd p99 29.3ms, TTFT 66ms, T=0 parity 10/10); GSM8K-50 0.960 (48/50) verified on v0.24.0 (1c1188c, MTP TP=2 BB 167.9), deferred on v0.25.0. SoloSpec pilot merged (27.5 tok/s)."
 
   - id: inkling-2-mini
     display_name: "Inkling-2-Mini"
@@ -66,9 +66,9 @@ models:
         betterbench_tok_s: null
         gsm8k: 0.96
         last_verified: "2026-12-19"
-        last_verified_commit: "b856a9c"
+        last_verified_commit: "58bd675"
         blockers: []
-        notes: "Zero-regression v0.5.0 baseline; 2x EP=2 FITQ 2.89bpw GSM8K 0.960 @ 275.0 tok/s (P4C); 1x turbo-v5 4K PF 6,261."
+        notes: "Zero-regression baseline inherited from predecessor inkling-2-mini-magneto@b856a9c (v0.5.0); 2x EP=2 FITQ 2.89bpw GSM8K 0.960 @ 275.0 tok/s (P4C); 1x turbo-v5 4K PF 6,261."
       dynamo:
         status: supported
         quants: ["p12", "turbo-v5", "exl3"]
@@ -86,7 +86,7 @@ models:
         betterbench_tok_s: null
         gsm8k: null
         last_verified: "2026-12-19"
-        last_verified_commit: "32ee84b"
+        last_verified_commit: "1c1188c"
         blockers: []
         notes: "Backend maintained in src/models/inkling2/inkling2_backend.cpp."
 
@@ -272,13 +272,13 @@ shared_lessons:
   - id: stator-mg-svd-head-screen
     title: "S=256 SVD drafter lm_head screen destroys Muse-Glimmer acceptance"
     engines: ["stator", "magneto", "dynamo"]
-    unanimis_id: "ba487e9a"
+    unanimis_id: null
     do_not_retry: true
     summary: "Muse-Glimmer-1.5 lm_head is full-rank: S=256 SVD screen ran 2.53x faster (1.01 vs 2.57ms) but collapsed acceptance 4.92 -> 1.97 tok/step (70.95 -> 30.45 tok/s)."
   - id: stator-mg-smart-tree-vs-flat32
     title: "flat32 comb beats best-first smart_tree on parallel-block DFlash-2"
     engines: ["stator", "magneto", "dynamo"]
-    unanimis_id: "ba487e9a"
+    unanimis_id: null
     do_not_retry: true
     summary: "On DFlash-2 parallel-block drafters, flat32 (#1+#2 comb, tree_nodes=31) beat chain-preserving smart_tree by +4.95 tok/s (4.81 vs 4.54 tok/step); tree_nodes=45..64 hit the GB10 W4A16 compute wall."
   - id: stator-mg-kM32-min-blocks-2
