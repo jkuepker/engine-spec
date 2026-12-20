@@ -5,8 +5,14 @@ Canonical cross-engine contract repository coordinating **`magneto`** (AMD 2× R
 ## Purpose
 
 - Maintain a single machine-readable parity matrix (`engine-parity.yaml`) covering supported model families, quantization tiers, speculative drafters, benchmark gates (BetterBench / GSM8K), blockers, HTTP/CLI contract compliance, and cross-platform shared lessons (including **"Do Not Retry"** losers).
-- Provide a single shared API/CLI contract (`api-contract.md`) and golden reference prompt checklist (`golden-prompts.jsonl`).
+- Provide a single shared API/CLI contract (`api-contract.md`), per-model math & serving contracts (`contracts/`), golden reference prompt checklist (`golden-prompts.jsonl`), and zero-dependency Python 3 validation runners (`runners/`, unit-tested in `tests/`).
 - Never store weights, build artifacts, secrets, or tokens in this repository.
+
+## Repository Layout
+
+- `contracts/` — Consolidated per-model math, tokenizer, KV layout, quant, spec, and gate contracts (`inkling2.md`, `qwen4.md`, `muse_glimmer.md`, `deepseek_v41.md`, `nemochonk.md`).
+- `runners/` — Pure Python 3 stdlib validation runners: `contract_check.py`, `t0_parity.py`, `kl21_gate.py`, `golden_compare.py`, `validate_matrix.py`.
+- `tests/` — Offline `unittest` suite (`tests/test_runners.py`) using a local mock `http.server`.
 
 ## Rules for `@engine-pm` & Platform Leads
 
