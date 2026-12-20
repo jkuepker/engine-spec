@@ -5,7 +5,7 @@ shared_runtimes:
   - id: armature
     repo_path: "/opt/code/armature"
     remote_url: "https://github.com/jkuepker/armature.git"
-    head_sha: "dd59ef4"
+    head_sha: "da70909"
 
 engines:
   - id: magneto
@@ -17,11 +17,11 @@ engines:
     armature:
       status: adopted
       submodule_path: "third_party/armature"
-      pinned_sha: "3d71ff1"
-      engine_commit: "bb6f7f2"
+      pinned_sha: "42f8fbb"
+      engine_commit: "e8f710f"
       last_verified: "2026-12-20"
       adopted_modules: ["headers", "platform", "tokenizer", "cache", "runtime", "server", "format"]
-      notes: "Wave 3 landed on main at bb6f7f2 (armature 3d71ff1): delegates tokenizer/server/format (safetensors+FITQ), ContinuousBatchScheduler (packed_deferred), and DpRouterEngine to armature; retains qwen4_chat.cpp (T=0 parity) and core/cache/{ssd_store,radix_tree}.cpp (16 KiB-strided BLAKE3 + striped multi-threaded tail pread). Verified on tatooine: 0 warnings, 7/7 CPU ctest (fleetq #20547), 12/12 GPU ctest + live magneto-serve smoke (fleetq #20549, radiance restored)."
+      notes: "Wave 4 landed on main at e8f710f (armature 42f8fbb): full CPU deduplication complete — delegates tokenizer, server, format (safetensors+FITQ), ContinuousBatchScheduler (packed_deferred), DpRouterEngine, RadixPrefixTree, and SsdStore (Strided16K + striped tail pread + RingSnapshotMeta) to armature; retains only qwen4_chat.cpp for T=0 parity. Verified on tatooine: 0 warnings, 7/7 CPU ctest (fleetq #20566), 12/12 GPU ctest + live magneto-serve smoke (#20549), Track 1 live TP=2 Qwen4 contract 8/8 + T=0 5/5 + localeval (#20553)."
   - id: dynamo
     name: dynamo
     platform: "apple-metal"
@@ -46,10 +46,10 @@ engines:
       status: adopted
       submodule_path: "third_party/armature"
       pinned_sha: "3d71ff1"
-      engine_commit: "b163300"
+      engine_commit: "6db9a93"
       last_verified: "2026-12-20"
       adopted_modules: ["headers", "platform", "tokenizer", "cache", "server", "format"]
-      notes: "Wave 3 landed on main at b163300 (armature 3d71ff1): delegates tokenizer/server/format (STATOR01/DYNAMO01), RadixPrefixTree, ContinuousBatchScheduler, and SsdStore (O_DIRECT) to armature. Verified on spark1: 0 warnings, 62/63 passed, 0 failed, 1 expected skip (fleetq #20534, main sync #20538/#20545), live stator-serve smoke (#20488); dsv41-opt worktree rebased cleanly to 6db9a93."
+      notes: "Wave 3 (b163300) + Track 2 dsv41-opt merge (6db9a93, armature 3d71ff1): delegates tokenizer/server/format (STATOR01/DYNAMO01), RadixPrefixTree, ContinuousBatchScheduler, and SsdStore (O_DIRECT) to armature. Verified on spark1: 0 warnings, 62/63 passed, 0 failed, 1 expected skip (fleetq #20559/#20561), Track 1 live Qwen4 contract 8/8 + T=0 5/5 + localeval & MG15 contract 8/8 (#20557)."
 
 models:
   - id: qwen4-35b-a3b
@@ -213,14 +213,14 @@ models:
         notes: "Not targeted on single Mac workstation."
       stator:
         status: supported
-        quants: ["NVFP4", "FP8"]
-        drafters: []
+        quants: ["EXL3", "FP8", "BF16"]
+        drafters: ["dspark"]
         betterbench_tok_s: null
-        gsm8k: null
-        last_verified: "2026-12-19"
-        last_verified_commit: "7c4fa52"
-        blockers: []
-        notes: "Backend maintained in src/models/deepseek_v41 with engram store."
+        gsm8k: 0.96
+        last_verified: "2026-12-20"
+        last_verified_commit: "6db9a93"
+        blockers: ["spark2 /mnt/models NFS mount wedged (rank1.stator not locally staged on spark2; blocks live TP=2 localeval)"]
+        notes: "dsv41-opt Wave 1-2C merged to main at 6db9a93 (fleetq #20559/#20561: 0 warnings, 3/3 deepseek_v41 GPU ctest + 62/63 full suite PASS on spark1; prior live TP=2 Wave 1-2C GSM8K 0.960 / IFEval 0.960, 32K PF 1,992 tok/s, unanimis 72b68c83/12f490c1)."
 
 api_surface:
   - contract: "/v1/models"
