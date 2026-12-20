@@ -5,7 +5,7 @@ shared_runtimes:
   - id: armature
     repo_path: "/opt/code/armature"
     remote_url: "https://github.com/jkuepker/armature.git"
-    head_sha: "d965d37"
+    head_sha: "dd59ef4"
 
 engines:
   - id: magneto
@@ -17,11 +17,11 @@ engines:
     armature:
       status: adopted
       submodule_path: "third_party/armature"
-      pinned_sha: "b2a34a5"
-      engine_commit: "8b9afb8"
+      pinned_sha: "3d71ff1"
+      engine_commit: "bb6f7f2"
       last_verified: "2026-12-20"
-      adopted_modules: ["headers", "platform", "tokenizer", "cache", "server", "format"]
-      notes: "Phase 3 landed on main at a7077d3 (7/7 CPU ctest fleetq #20482, 12/12 GPU ctest on tatooine fleetq #20483, 0 warnings); retains models/qwen4/src/qwen4_chat.cpp for T=0 parity. Format adoption at 8b9afb8 adopts safetensors parser (7/7 ctest -L cpu on tatooine fleetq #20510; FITQ P31 packedrow + raw JSON SHA-256 verification retained in magneto pending armature_format extensions). Behind armature HEAD d965d37 only by STATE.md doc commit."
+      adopted_modules: ["headers", "platform", "tokenizer", "cache", "runtime", "server", "format"]
+      notes: "Wave 3 landed on main at bb6f7f2 (armature 3d71ff1): delegates tokenizer/server/format (safetensors+FITQ), ContinuousBatchScheduler (packed_deferred), and DpRouterEngine to armature; retains qwen4_chat.cpp (T=0 parity) and core/cache/{ssd_store,radix_tree}.cpp (16 KiB-strided BLAKE3 + striped multi-threaded tail pread). Verified on tatooine: 0 warnings, 7/7 CPU ctest (fleetq #20547), 12/12 GPU ctest + live magneto-serve smoke (fleetq #20549, radiance restored)."
   - id: dynamo
     name: dynamo
     platform: "apple-metal"
@@ -31,11 +31,11 @@ engines:
     armature:
       status: adopted
       submodule_path: "third_party/armature"
-      pinned_sha: "b2a34a5"
-      engine_commit: "24abe9d"
+      pinned_sha: "3d71ff1"
+      engine_commit: "5600085"
       last_verified: "2026-12-20"
       adopted_modules: ["headers", "platform", "tokenizer", "cache", "server", "format"]
-      notes: "Phase 2 landed on main at e33b695 (30/30 ctest fleetq #20460, QWEN4_GOLDEN_DUMP_IDENTICAL_0BIT fleetq #20468, live dynamo-serve smoke fleetq #20452, 0 warnings). Format adoption at 24abe9d adopts DYNAMO01 bundle + FITQ container (30/30 ctest on endor fleetq #20518, 0 warnings). Behind armature HEAD d965d37 only by STATE.md doc commit."
+      notes: "Wave 3 landed on main at 5600085 (armature 3d71ff1): delegates tokenizer/server/format (DYNAMO01+FITQ), RadixPrefixTree, ContinuousBatchScheduler, and SsdStore (F_NOCACHE) to armature. Verified on endor: 0 warnings, 30/30 ctest (fleetq #20535), QWEN4_GOLDEN_DUMP_IDENTICAL_0BIT (#20468), live dynamo-serve smoke (#20452), main rebuild 4/4 cache/format/server (#20548)."
   - id: stator
     name: stator
     platform: "nvidia-cuda"
@@ -45,11 +45,11 @@ engines:
     armature:
       status: adopted
       submodule_path: "third_party/armature"
-      pinned_sha: "b2a34a5"
-      engine_commit: "a4697c7"
+      pinned_sha: "3d71ff1"
+      engine_commit: "b163300"
       last_verified: "2026-12-20"
       adopted_modules: ["headers", "platform", "tokenizer", "cache", "server", "format"]
-      notes: "Phase 1 landed on main at 1591b7b (62/63 passed, 1 skipped fleetq #20461, live stator-serve smoke fleetq #20488, 0 warnings); efc64b0 added Wave G10 docs on 7e22283 (25/25 mg_/collective_roce ctest, GSM8K 49/50 fleetq #20506). Format adoption at a4697c7 adopts STATOR01/DYNAMO01 bundle header/descriptor (62/63 passed, 0 failed, 1 expected skip on spark1 fleetq #20513, 0 warnings). Behind armature HEAD d965d37 only by STATE.md doc commit."
+      notes: "Wave 3 landed on main at b163300 (armature 3d71ff1): delegates tokenizer/server/format (STATOR01/DYNAMO01), RadixPrefixTree, ContinuousBatchScheduler, and SsdStore (O_DIRECT) to armature. Verified on spark1: 0 warnings, 62/63 passed, 0 failed, 1 expected skip (fleetq #20534, main sync #20538/#20545), live stator-serve smoke (#20488); dsv41-opt worktree rebased cleanly to 6db9a93."
 
 models:
   - id: qwen4-35b-a3b
