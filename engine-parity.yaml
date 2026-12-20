@@ -60,31 +60,31 @@ models:
         quants: ["FP8", "FITQ-5.00bpw", "FITQ-v1.0.3", "EXL3-4.36bpw-v3", "EXL3-INT8-4bpw", "EXL3-INT8-3.4bpw-moe", "EXL3-INT8-3.2bpw-moe34"]
         drafters: ["mtp", "dflash2-fitq-6.00bpw", "dflash2-fitq-t6", "dflash2-q4_0", "dflash-tree"]
         betterbench_tok_s: 312.1
-        gsm8k: 0.96
-        last_verified: "2026-12-19"
-        last_verified_commit: "58bd675"
+        gsm8k: 0.88
+        last_verified: "2026-12-20"
+        last_verified_commit: "bb6f7f2"
         blockers: []
-        notes: "Phase 33 FITQ v1.0.3 TP=2 BB 312.1 (16.8ms p99, Stage 0 321.9), GSM8K 0.960 @ 332.7 tok/s (unanimis cae5f2e3); 1x BB 236.6. EXL3-INT8 3.2bpw-moe34 TP=2 PF8K 12,639.6 (P29 peak BB 401.8). Uncommitted p33 on 58bd675."
+        notes: "Armature Wave 3 (bb6f7f2, fleetq #20553) FITQ-v1.0.3 TP=2 + DFlash2-FITQ-t6: contract_check 8/8 (off+dflash), T=0 parity 5/5 exact, localeval speed 16K PF 10,384 (10,779 marg) / dec 216.8..177.4 (peak 479.2, unanimis b416ac49), GSM8K-25 0.880 (22/25, within 2SE of prior 0.960) @ 349.3 tok/s (unanimis 96e18f5f). Prior P33 cooled BB 312.1 (unanimis cae5f2e3)."
       dynamo:
         status: supported
         quants: ["DynamoQ", "DynamoQ-Q4", "DynamoQ-v2", "FP8-Block128", "FITQ-5.00bpw"]
         drafters: ["mtp", "suffix+mtp", "suffix+dflash2", "nax-draft-16", "nd16-v2-litetree", "solospec"]
         betterbench_tok_s: 116.0
-        gsm8k: 0.92
-        last_verified: "2026-12-19"
-        last_verified_commit: "d97ccb2"
-        blockers: ["Disk space constraint: /dev/disk3s5 ~18 GiB free blocks Launch80 FITQ v1.0.3 (32.74 GB) and 3.20bpw (36.21 GB) staging"]
-        notes: "Phase V (d97ccb2) FITQ-5.00bpw suffix+dflash2 BB 116.0 (GSM8K 0.920 @ 143.2 tok/s); nd16-v2-litetree BB 112.1 (GSM8K 0.920 @ 135.8). Prior Phase U (13bbb4b) DynamoQ nd16-v2 BB 153.7 / GSM8K 1.000 @ 165.7."
+        gsm8k: 0.96
+        last_verified: "2026-12-20"
+        last_verified_commit: "5600085"
+        blockers: []
+        notes: "Armature Wave 3 (5600085, fleetq #20555) DynamoQ-Q4 + MTP: contract_check 8/8 (off+mtp), T=0 parity 5/5 exact, localeval speed 4K PF 3,911 (3,964 marg) / dec 119.4..112.4 (unanimis fb7024b7), GSM8K-25 0.960 (24/25) @ 164.0 tok/s (unanimis e84678da). Prior Phase V FITQ-5.00bpw BB 116.0; Phase U DynamoQ nd16-v2 BB 153.7."
       stator:
         status: supported
         quants: ["NVFP4", "FP8", "BF16"]
         drafters: ["mtp", "dflash2-nvfp4", "suffix+dflash2", "solospec"]
         betterbench_tok_s: 163.4
-        gsm8k: null
-        last_verified: "2026-12-19"
-        last_verified_commit: "0cdfe1a"
+        gsm8k: 0.88
+        last_verified: "2026-12-20"
+        last_verified_commit: "b163300"
         blockers: []
-        notes: "v0.25.0 (0cdfe1a) DFlash2 NVFP4 TP=2 BB 163.4 (upd p99 29.3ms, TTFT 66ms, T=0 parity 10/10); GSM8K-50 0.960 (48/50) verified on v0.24.0 (1c1188c, MTP TP=2 BB 167.9), deferred on v0.25.0. SoloSpec pilot merged (27.5 tok/s)."
+        notes: "Armature Wave 3 (b163300, fleetq #20557) 1x NVFP4 + MTP on spark1: contract_check 8/8 (off+mtp), T=0 parity 5/5 exact, localeval speed 16K PF 5,676 (4K marg 7,361) / dec 132.4..121.2 (unanimis 89d3ad7d), GSM8K-25 0.880 (22/25) @ 138.2 tok/s (unanimis 30e34c48). Prior v0.25.0 TP=2 DFlash2 BB 163.4; v0.24.0 TP=2 MTP BB 167.9 / GSM8K-50 0.960 (48/50)."
 
   - id: inkling-2-mini
     display_name: "Inkling-2-Mini"
@@ -95,10 +95,10 @@ models:
         drafters: ["dflash2-nvfp4-qat", "dflash2-6.00bpw"]
         betterbench_tok_s: null
         gsm8k: 0.96
-        last_verified: "2026-12-19"
-        last_verified_commit: "58bd675"
-        blockers: []
-        notes: "Zero-regression baseline inherited from predecessor inkling-2-mini-magneto@b856a9c (v0.5.0); 2x EP=2 FITQ 2.89bpw GSM8K 0.960 @ 275.0 tok/s (P4C); 1x turbo-v5 4K PF 6,261."
+        last_verified: "2026-12-20"
+        last_verified_commit: "bb6f7f2"
+        blockers: ["inkling2_template.cpp ignores enable_thinking=false (contract_check 7/8 in fleetq #20553)"]
+        notes: "Armature Wave 3 (bb6f7f2, fleetq #20549/#20553): 7/7 inkling2 GPU ctest PASS, live exl3-2.5bpw contract_check 7/8 (only enable_thinking=false returned reasoning_tokens=30). Prior 2x EP=2 FITQ 2.89bpw GSM8K 0.960 @ 275.0 tok/s."
       dynamo:
         status: supported
         quants: ["p12", "turbo-v5", "exl3"]
@@ -141,8 +141,8 @@ models:
         gsm8k: null
         last_verified: null
         last_verified_commit: null
-        blockers: ["95B weights exceed current ~18 GiB free disk on endor"]
-        notes: "Not yet ported to Metal/NAX."
+        blockers: []
+        notes: "Not yet ported to Metal/NAX (~1.3 TiB free on endor; next dynamo model target)."
       stator:
         status: planned
         quants: []
@@ -168,25 +168,25 @@ models:
         blockers: []
         notes: "Candidate port from stator Wave A-E reference."
       dynamo:
-        status: in_progress
-        quants: []
-        drafters: []
-        betterbench_tok_s: null
-        gsm8k: null
-        last_verified: "2026-12-19"
-        last_verified_commit: "04b60d9"
+        status: supported
+        quants: ["NVFP4"]
+        drafters: ["suffix", "dflash2", "suffix+dflash2"]
+        betterbench_tok_s: 21.1
+        gsm8k: 0.96
+        last_verified: "2026-12-20"
+        last_verified_commit: "5600085"
         blockers: []
-        notes: "Active port: tokenizer + enable_thinking=false fix (3ffa185) and Metal 4/NAX mg_* kernels (04b60d9) landed."
+        notes: "mg15-v1.0.0 complete (490a435: BB 21.1, GSM8K-25 thinking=on 0.960 @ 45.0 tok/s, unanimis 800ec5d1); Armature Wave 3 (5600085, fleetq #20555) contract_check 8/8 PASS (enable_thinking=false reasoning_tokens=0)."
       stator:
         status: supported
-        quants: ["NVFP4", "MXF4-prefill-T1"]
-        drafters: ["dflash2-tree31"]
-        betterbench_tok_s: 64.7
+        quants: ["NVFP4", "MXF4-prefill-T1", "MXF4-verify-T2"]
+        drafters: ["dflash2-tree32"]
+        betterbench_tok_s: 89.8
         gsm8k: 0.98
-        last_verified: "2026-12-19"
-        last_verified_commit: "7c4fa52"
-        blockers: ["48-SM GB10 W4A16 compute/DRAM knee caps tree_nodes=31 at ~65.5 tok/s BB (needs sm_121a mxf4nvf4 W4A4 verify to break 90 tok/s)", "spark2 /mnt/models NFS mount wedged (SPARK2_NFS_HUNG)"]
-        notes: "Wave D+E final: BB 64.7 (Wave E-A peak 65.5), GSM8K-50 0.980 (49/50), 16K PF 3,641 (unanimis ba487e9a)."
+        last_verified: "2026-12-20"
+        last_verified_commit: "b163300"
+        blockers: ["spark2 /mnt/models NFS mount wedged (SPARK2_NFS_HUNG; workaround: local .worktrees/mg-models)"]
+        notes: "Wave G10 (7e22283/efc64b0, fleetq #20506): TP=2 BB 89.80 tok/s (default 81.65, GPU BUSY 99.84%), GSM8K-50 0.980 (49/50); Armature Wave 3 (b163300, fleetq #20557) contract_check 8/8 PASS (enable_thinking=false reasoning_tokens=0)."
 
   - id: deepseek-v41
     display_name: "DeepSeek-V4.1"
