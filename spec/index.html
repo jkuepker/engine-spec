@@ -1,0 +1,821 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Engine-Spec — Cross-Engine Parity Matrix &amp; Contracts · Armature Engine Stack</title><meta name="description" content="The canonical cross-engine contract repository that keeps all three native GPU engines honest. Houses the machine-readable parity matrix, OpenAI/CLI serving contract, per-model math specifications, Do-Not-Retry engineering lessons, and zero-dependency validation runners."><meta property="og:title" content="Engine-Spec — Cross-Engine Parity Matrix &#38; Contracts · Armature Engine Stack"><meta property="og:description" content="The canonical cross-engine contract repository that keeps all three native GPU engines honest. Houses the machine-readable parity matrix, OpenAI/CLI serving contract, per-model math specifications, Do-Not-Retry engineering lessons, and zero-dependency validation runners."><meta property="og:type" content="website"><meta name="theme-color" content="#06080d"><link rel="icon" type="image/svg+xml" href="/engine-spec/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/engine-spec/_astro/armature.B4N72cyi.css">
+<style>.contract-tabs[data-astro-cid-4n2iepyf]{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.contract-tab[data-astro-cid-4n2iepyf]{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);cursor:pointer;text-align:left;transition:all .15s ease}.contract-tab[data-astro-cid-4n2iepyf] strong[data-astro-cid-4n2iepyf]{font-family:var(--font-mono);font-size:.84rem;color:var(--text-0)}.contract-tab[data-astro-cid-4n2iepyf] span[data-astro-cid-4n2iepyf]{font-size:.74rem;color:var(--text-3)}.contract-tab[data-astro-cid-4n2iepyf]:hover{border-color:var(--border-strong)}.contract-tab[data-astro-cid-4n2iepyf].is-active{border-color:#fbbf248c;background:#fbbf2414}.contract-tab[data-astro-cid-4n2iepyf].is-active strong[data-astro-cid-4n2iepyf]{color:var(--spec)}
+</style></head> <body data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <div class="bg-grid" aria-hidden="true" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></div> <header class="site-header" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <div class="container nav-inner" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <a class="brand" href="/engine-spec/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <span class="brand-mark" aria-hidden="true" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <svg width="18" height="18" viewBox="0 0 64 64" fill="none" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <circle cx="32" cy="32" r="11" stroke="#60a5fa" stroke-width="5" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></circle> <circle cx="32" cy="32" r="4" fill="#f8fafc" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></circle> <line x1="32" y1="8" x2="32" y2="20" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></line> <line x1="53" y1="44" x2="42" y2="38" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></line> <line x1="11" y1="44" x2="22" y2="38" stroke="#fb7185" stroke-width="4.5" stroke-linecap="round" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></line> </svg> </span> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Armature Stack</span> </a> <nav class="nav-links" aria-label="Primary" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <a class="nav-link" href="/engine-spec/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">  <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Overview</span> </a><a class="nav-link" href="/engine-spec/armature/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <span class="dot" style="background:#60a5fa; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4></span> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Armature</span> </a><a class="nav-link" href="/engine-spec/stator/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <span class="dot" style="background:#34d399; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4></span> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Stator</span> </a><a class="nav-link" href="/engine-spec/dynamo/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <span class="dot" style="background:#38bdf8; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4></span> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Dynamo</span> </a><a class="nav-link" href="/engine-spec/magneto/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <span class="dot" style="background:#fb7185; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4></span> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Magneto</span> </a><a class="nav-link active" href="/engine-spec/spec/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <span class="dot" style="background:#fbbf24; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4></span> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Parity &amp; Spec</span> </a> </nav> <a class="nav-cta" href="https://github.com/jkuepker/engine-spec" target="_blank" rel="noopener noreferrer" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></path> </svg> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">GitHub</span> </a> </div> </header> <main data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">   <section class="hero-glow" style="padding:56px 0 40px;border-bottom:1px solid var(--border);" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <span class="eyebrow" style="color:#fbbf24;border-color:#fbbf2455;background:rgba(251, 191, 36, 0.14);" data-astro-cid-4n2iepyf> <span class="dot" style="background:#fbbf24" data-astro-cid-4n2iepyf></span> Contracts &amp; Verification · Python Stdlib · Updated 2026-12-20 </span> <h1 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin-top:16px;max-width:880px;" data-astro-cid-4n2iepyf>
+Cross-Engine Parity &amp; Specification
+</h1> <p style="font-size:clamp(1.04rem,1.6vw,1.22rem);color:var(--text-1);margin:12px 0 0;max-width:780px;" data-astro-cid-4n2iepyf> The canonical cross-engine contract repository that keeps all three native GPU engines honest. Houses the machine-readable parity matrix, OpenAI/CLI serving contract, per-model math specifications, Do-Not-Retry engineering lessons, and zero-dependency validation runners. </p> <div class="btn-row" data-astro-cid-4n2iepyf> <a class="btn btn-primary" href="https://github.com/jkuepker/engine-spec" target="_blank" rel="noopener noreferrer" data-astro-cid-4n2iepyf>
+View engine-spec on GitHub ↗
+</a> <a class="btn btn-secondary" href="#parity-matrix" data-astro-cid-4n2iepyf>Jump to Parity Matrix</a> <a class="btn btn-secondary" href="#contracts" data-astro-cid-4n2iepyf>Model Math Contracts</a> <a class="btn btn-secondary" href="#runners" data-astro-cid-4n2iepyf>Validation Runners</a> </div> <div class="grid-4" style="margin-top:34px;" data-astro-cid-4n2iepyf> <div class="stat-card" data-astro-cid-4n2iepyf> <div class="stat-value" style="color:#fbbf24;" data-astro-cid-4n2iepyf>8/8</div> <div class="stat-label" data-astro-cid-4n2iepyf>API &amp; CLI Contracts Passing</div> </div><div class="stat-card" data-astro-cid-4n2iepyf> <div class="stat-value" style="color:#fbbf24;" data-astro-cid-4n2iepyf>5</div> <div class="stat-label" data-astro-cid-4n2iepyf>Stdlib Python Validation Runners</div> </div><div class="stat-card" data-astro-cid-4n2iepyf> <div class="stat-value" style="color:#fbbf24;" data-astro-cid-4n2iepyf>7</div> <div class="stat-label" data-astro-cid-4n2iepyf>Documented Do-Not-Retry Lessons</div> </div><div class="stat-card" data-astro-cid-4n2iepyf> <div class="stat-value" style="color:#fbbf24;" data-astro-cid-4n2iepyf>d965d37</div> <div class="stat-label" data-astro-cid-4n2iepyf>Tracked Armature Core SHA</div> </div> </div> </div> </section>  <section class="section" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <div class="section-header" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <span class="eyebrow" data-astro-cid-4n2iepyf>Shared Core Alignment</span> <h2 class="section-title" data-astro-cid-4n2iepyf>Armature Adoption Across All Three GPU Engines</h2> <p class="section-sub" data-astro-cid-4n2iepyf>
+Live status parsed from <code data-astro-cid-4n2iepyf>engine-parity.yaml</code>—every engine pins <code data-astro-cid-4n2iepyf>third_party/armature</code> and exposes identical HTTP/SSE &amp; Prometheus semantics.
+</p> </div> </div> <div class="table-wrap" data-astro-cid-4n2iepyf> <table class="data-table" data-astro-cid-4n2iepyf> <thead data-astro-cid-4n2iepyf> <tr data-astro-cid-4n2iepyf> <th data-astro-cid-4n2iepyf>Engine</th> <th data-astro-cid-4n2iepyf>Hardware Target</th> <th data-astro-cid-4n2iepyf>Status</th> <th data-astro-cid-4n2iepyf>Pinned Armature</th> <th data-astro-cid-4n2iepyf>Engine Commit</th> <th data-astro-cid-4n2iepyf>Adopted Modules</th> </tr> </thead> <tbody data-astro-cid-4n2iepyf> <tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <a href="/engine-spec/magneto/" style="font-family:var(--font-display);font-weight:700;color:var(--magneto);" data-astro-cid-4n2iepyf> magneto →
+</a> </td> <td style="color:var(--text-1);" data-astro-cid-4n2iepyf>AMD RDNA 4 · ROCm / HIP gfx1201</td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>adopted</span></td> <td data-astro-cid-4n2iepyf><code class="mono" style="color:#93c5fd;" data-astro-cid-4n2iepyf>b2a34a5</code></td> <td data-astro-cid-4n2iepyf><code class="mono" style="color:var(--text-1);" data-astro-cid-4n2iepyf>8b9afb8</code></td> <td data-astro-cid-4n2iepyf> <div style="display:flex;flex-wrap:wrap;gap:5px;" data-astro-cid-4n2iepyf> <span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>headers</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>platform</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>tokenizer</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>cache</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>server</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>format</span> </div> </td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <a href="/engine-spec/dynamo/" style="font-family:var(--font-display);font-weight:700;color:var(--dynamo);" data-astro-cid-4n2iepyf> dynamo →
+</a> </td> <td style="color:var(--text-1);" data-astro-cid-4n2iepyf>Apple Silicon · Metal 4 / NAX</td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>adopted</span></td> <td data-astro-cid-4n2iepyf><code class="mono" style="color:#93c5fd;" data-astro-cid-4n2iepyf>b2a34a5</code></td> <td data-astro-cid-4n2iepyf><code class="mono" style="color:var(--text-1);" data-astro-cid-4n2iepyf>24abe9d</code></td> <td data-astro-cid-4n2iepyf> <div style="display:flex;flex-wrap:wrap;gap:5px;" data-astro-cid-4n2iepyf> <span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>headers</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>platform</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>tokenizer</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>cache</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>server</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>format</span> </div> </td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <a href="/engine-spec/stator/" style="font-family:var(--font-display);font-weight:700;color:var(--stator);" data-astro-cid-4n2iepyf> stator →
+</a> </td> <td style="color:var(--text-1);" data-astro-cid-4n2iepyf>NVIDIA Blackwell · CUDA sm_121a</td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>adopted</span></td> <td data-astro-cid-4n2iepyf><code class="mono" style="color:#93c5fd;" data-astro-cid-4n2iepyf>b2a34a5</code></td> <td data-astro-cid-4n2iepyf><code class="mono" style="color:var(--text-1);" data-astro-cid-4n2iepyf>a4697c7</code></td> <td data-astro-cid-4n2iepyf> <div style="display:flex;flex-wrap:wrap;gap:5px;" data-astro-cid-4n2iepyf> <span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>headers</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>platform</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>tokenizer</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>cache</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>server</span><span class="pill" style="font-size:0.69rem;" data-astro-cid-4n2iepyf>format</span> </div> </td> </tr> </tbody> </table> </div> </div> </section>  <section class="section-sm" id="parity-matrix" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <div class="section-header" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <span class="eyebrow" data-astro-cid-4n2iepyf>Capability &amp; Speed Matrix</span> <h2 class="section-title" data-astro-cid-4n2iepyf>Verified Cross-Engine Parity Matrix</h2> <p class="section-sub" data-astro-cid-4n2iepyf>
+Models change over time—this table regenerates automatically whenever <code data-astro-cid-4n2iepyf>engine-parity.yaml</code> is updated.
+</p> </div> </div> <div class="table-wrap" data-astro-cid-4n2iepyf> <table class="data-table" data-astro-cid-4n2iepyf> <thead data-astro-cid-4n2iepyf> <tr data-astro-cid-4n2iepyf> <th data-astro-cid-4n2iepyf>Architecture</th> <th style="color:var(--stator);" data-astro-cid-4n2iepyf>Stator (CUDA)</th> <th style="color:var(--dynamo);" data-astro-cid-4n2iepyf>Dynamo (Metal 4)</th> <th style="color:var(--magneto);" data-astro-cid-4n2iepyf>Magneto (ROCm)</th> </tr> </thead> <tbody data-astro-cid-4n2iepyf> <tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <div style="font-family:var(--font-display);font-weight:700;font-size:0.98rem;" data-astro-cid-4n2iepyf>Qwen4-35B-A3B</div> <div class="mono" style="font-size:0.74rem;color:var(--text-3);margin-top:2px;" data-astro-cid-4n2iepyf>qwen4-35b-a3b</div> </td> <td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span> <span class="mono" style="font-weight:700;font-size:0.86rem;color:var(--text-0);" data-astro-cid-4n2iepyf> 163.4 tok/s
+</span>  </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: NVFP4, FP8, BF16 </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: mtp, dflash2-nvfp4, suffix+dflash2 +1 </div> </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span> <span class="mono" style="font-weight:700;font-size:0.86rem;color:var(--text-0);" data-astro-cid-4n2iepyf> 116.0 tok/s
+</span> <span class="pill pill-pass" style="font-size:0.68rem;" data-astro-cid-4n2iepyf>
+GSM8K 92%
+</span> </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: DynamoQ, DynamoQ-Q4, DynamoQ-v2, FP8-Block128 +1 </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: mtp, suffix+mtp, suffix+dflash2 +3 </div> </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span> <span class="mono" style="font-weight:700;font-size:0.86rem;color:var(--text-0);" data-astro-cid-4n2iepyf> 312.1 tok/s
+</span> <span class="pill pill-pass" style="font-size:0.68rem;" data-astro-cid-4n2iepyf>
+GSM8K 96%
+</span> </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: FP8, FITQ-5.00bpw, FITQ-v1.0.3, EXL3-4.36bpw-v3 +3 </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: mtp, dflash2-fitq-6.00bpw, dflash2-fitq-t6 +2 </div> </td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <div style="font-family:var(--font-display);font-weight:700;font-size:0.98rem;" data-astro-cid-4n2iepyf>Inkling-2-Mini</div> <div class="mono" style="font-size:0.74rem;color:var(--text-3);margin-top:2px;" data-astro-cid-4n2iepyf>inkling-2-mini</div> </td> <td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span>   </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: NVFP4, FP8 </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: dflash </div> </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span>   </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: p12, turbo-v5, exl3 </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: dflash2, dspark </div> </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span>  <span class="pill pill-pass" style="font-size:0.68rem;" data-astro-cid-4n2iepyf>
+GSM8K 96%
+</span> </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: FITQ-2.89bpw, FITQ-4.70bpw, p12, turbo-v5 +1 </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: dflash2-nvfp4-qat, dflash2-6.00bpw </div> </td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <div style="font-family:var(--font-display);font-weight:700;font-size:0.98rem;" data-astro-cid-4n2iepyf>NemoChonk-Nano-95B-A7B</div> <div class="mono" style="font-size:0.74rem;color:var(--text-3);margin-top:2px;" data-astro-cid-4n2iepyf>nemochonk-95b-a7b</div> </td> <td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-planned" data-astro-cid-4n2iepyf>planned</span>   </div>   </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-planned" data-astro-cid-4n2iepyf>planned</span>   </div>   </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span> <span class="mono" style="font-weight:700;font-size:0.86rem;color:var(--text-0);" data-astro-cid-4n2iepyf> 187.5 tok/s
+</span> <span class="pill pill-pass" style="font-size:0.68rem;" data-astro-cid-4n2iepyf>
+GSM8K 96%
+</span> </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: MXFP4-MoE+FP8-trunk, FP8-KV </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: mtp-depth3 </div> </td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <div style="font-family:var(--font-display);font-weight:700;font-size:0.98rem;" data-astro-cid-4n2iepyf>Muse-Glimmer-1.5-30B</div> <div class="mono" style="font-size:0.74rem;color:var(--text-3);margin-top:2px;" data-astro-cid-4n2iepyf>muse-glimmer-1.5-30b</div> </td> <td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span> <span class="mono" style="font-weight:700;font-size:0.86rem;color:var(--text-0);" data-astro-cid-4n2iepyf> 64.7 tok/s
+</span> <span class="pill pill-pass" style="font-size:0.68rem;" data-astro-cid-4n2iepyf>
+GSM8K 98%
+</span> </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: NVFP4, MXF4-prefill-T1 </div> <div style="margin-top:3px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-3);" data-astro-cid-4n2iepyf>
+Spec: dflash2-tree31 </div> </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-progress" data-astro-cid-4n2iepyf>in progress</span>   </div>   </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-planned" data-astro-cid-4n2iepyf>planned</span>   </div>   </td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf> <div style="font-family:var(--font-display);font-weight:700;font-size:0.98rem;" data-astro-cid-4n2iepyf>DeepSeek-V4.1</div> <div class="mono" style="font-size:0.74rem;color:var(--text-3);margin-top:2px;" data-astro-cid-4n2iepyf>deepseek-v41</div> </td> <td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-pass" data-astro-cid-4n2iepyf>supported</span>   </div> <div style="margin-top:7px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);" data-astro-cid-4n2iepyf>
+Quants: NVFP4, FP8 </div>  </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-na" data-astro-cid-4n2iepyf>not applicable</span>   </div>   </td><td data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-na" data-astro-cid-4n2iepyf>not applicable</span>   </div>   </td> </tr> </tbody> </table> </div> </div> </section>  <section class="section" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <div class="section-header" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <span class="eyebrow" data-astro-cid-4n2iepyf>Serving Contract</span> <h2 class="section-title" data-astro-cid-4n2iepyf>OpenAI HTTP, Prometheus &amp; CLI Compliance</h2> <p class="section-sub" data-astro-cid-4n2iepyf>
+Clients, evaluators, and routers can swap between Stator, Dynamo, and Magneto without changing a single request payload.
+</p> </div> </div> <div class="table-wrap" data-astro-cid-4n2iepyf> <table class="data-table" data-astro-cid-4n2iepyf> <thead data-astro-cid-4n2iepyf> <tr data-astro-cid-4n2iepyf> <th data-astro-cid-4n2iepyf>Endpoint / Flag</th> <th data-astro-cid-4n2iepyf>Kind</th> <th data-astro-cid-4n2iepyf>Stator</th> <th data-astro-cid-4n2iepyf>Dynamo</th> <th data-astro-cid-4n2iepyf>Magneto</th> <th data-astro-cid-4n2iepyf>Contract Notes</th> </tr> </thead> <tbody data-astro-cid-4n2iepyf> <tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>/v1/models</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>http</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>OpenAI-compatible model listing with max_model_len.</td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>/v1/chat/completions</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>http</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>SSE streaming, tool_calls, T=0 greedy parity, and prompt_logprobs.</td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>/slots</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>http</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>Slot pool &amp; KV allocation inspection.</td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>/server_info</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>http</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>stator fixed tp_size=2 reporting in 73a81da.</td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>/metrics</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>http</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>Prometheus metrics; omits vllm:spec_decode_* series when spec=off.</td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>--spec</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>cli</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>Engine-specific drafter modes (mtp, dflash, nax-draft-16, dflash-tree, solospec).</td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>--strict-rows-exact</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>cli</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>Deterministic 1-row == R-row bitwise exactness gate.</td> </tr><tr data-astro-cid-4n2iepyf> <td data-astro-cid-4n2iepyf><code style="font-weight:600;color:var(--text-0);" data-astro-cid-4n2iepyf>enable_thinking=false</code></td> <td data-astro-cid-4n2iepyf><span class="pill" data-astro-cid-4n2iepyf>api_param</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td data-astro-cid-4n2iepyf><span class="pill pill-pass" data-astro-cid-4n2iepyf>pass</span></td> <td style="color:var(--text-2);font-size:0.84rem;" data-astro-cid-4n2iepyf>dynamo fixed Muse-Glimmer enable_thinking=false in 3ffa185; stator adopted armature muse_glimmer_template.cpp (verified live on DGX Spark in with muse-glimmer-1.5-30b-nvfp4.stator returning &quot;4&quot; and reasoning_tokens: 0).</td> </tr> </tbody> </table> </div> </div> </section>  <section class="section-sm" id="runners" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <div class="section-header" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <span class="eyebrow" data-astro-cid-4n2iepyf>Automated Gates</span> <h2 class="section-title" data-astro-cid-4n2iepyf>Zero-Dependency Python Validation Runners</h2> <p class="section-sub" data-astro-cid-4n2iepyf>
+Pure Python 3.9+ stdlib executables (no pip install required) backed by an offline 18-test <code data-astro-cid-4n2iepyf>unittest</code> suite.
+</p> </div> </div> <div style="display:flex;flex-direction:column;gap:14px;" data-astro-cid-4n2iepyf> <div class="card" style="padding:20px 22px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;" data-astro-cid-4n2iepyf> <h3 class="mono" style="font-size:1.02rem;color:var(--spec);" data-astro-cid-4n2iepyf>runners/contract_check.py</h3> <span class="pill" data-astro-cid-4n2iepyf>stdlib only</span> </div> <p style="margin:0 0 12px;color:var(--text-2);font-size:0.9rem;" data-astro-cid-4n2iepyf>Audits live OpenAI /v1/models, /v1/chat/completions (non-stream, SSE, enable_thinking=false), /slots, /server_info, and strict /metrics vllm:spec_decode_* omission.</p> <div class="code-block" data-astro-cid-4n2iepyf> <div class="code-header" data-astro-cid-4n2iepyf> <span data-astro-cid-4n2iepyf>CLI usage</span> <button type="button" class="copy-btn" data-copy-target="runner-cmd-0" data-astro-cid-4n2iepyf>Copy</button> </div> <pre data-astro-cid-4n2iepyf><code id="runner-cmd-0" data-astro-cid-4n2iepyf>python3 runners/contract_check.py --url http://127.0.0.1:8080 --spec-method off</code></pre> </div> </div><div class="card" style="padding:20px 22px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;" data-astro-cid-4n2iepyf> <h3 class="mono" style="font-size:1.02rem;color:var(--spec);" data-astro-cid-4n2iepyf>runners/t0_parity.py</h3> <span class="pill" data-astro-cid-4n2iepyf>stdlib only</span> </div> <p style="margin:0 0 12px;color:var(--text-2);font-size:0.9rem;" data-astro-cid-4n2iepyf>Executes golden-prompts.jsonl at temperature=0 across two endpoints or saved snapshots, pinpointing the exact first divergence index.</p> <div class="code-block" data-astro-cid-4n2iepyf> <div class="code-header" data-astro-cid-4n2iepyf> <span data-astro-cid-4n2iepyf>CLI usage</span> <button type="button" class="copy-btn" data-copy-target="runner-cmd-1" data-astro-cid-4n2iepyf>Copy</button> </div> <pre data-astro-cid-4n2iepyf><code id="runner-cmd-1" data-astro-cid-4n2iepyf>python3 runners/t0_parity.py --baseline-url http://127.0.0.1:8080 --candidate-url http://127.0.0.1:8081</code></pre> </div> </div><div class="card" style="padding:20px 22px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;" data-astro-cid-4n2iepyf> <h3 class="mono" style="font-size:1.02rem;color:var(--spec);" data-astro-cid-4n2iepyf>runners/kl21_gate.py</h3> <span class="pill" data-astro-cid-4n2iepyf>stdlib only</span> </div> <p style="margin:0 0 12px;color:var(--text-2);font-size:0.9rem;" data-astro-cid-4n2iepyf>Computes sparse top-K KL21 divergence and enforces zero nonfinite logprobs (NaN / Inf / overflow) on prompt_logprobs captures.</p> <div class="code-block" data-astro-cid-4n2iepyf> <div class="code-header" data-astro-cid-4n2iepyf> <span data-astro-cid-4n2iepyf>CLI usage</span> <button type="button" class="copy-btn" data-copy-target="runner-cmd-2" data-astro-cid-4n2iepyf>Copy</button> </div> <pre data-astro-cid-4n2iepyf><code id="runner-cmd-2" data-astro-cid-4n2iepyf>python3 runners/kl21_gate.py --reference ref_kl21.json --candidate cand_kl21.json</code></pre> </div> </div><div class="card" style="padding:20px 22px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;" data-astro-cid-4n2iepyf> <h3 class="mono" style="font-size:1.02rem;color:var(--spec);" data-astro-cid-4n2iepyf>runners/golden_compare.py</h3> <span class="pill" data-astro-cid-4n2iepyf>stdlib only</span> </div> <p style="margin:0 0 12px;color:var(--text-2);font-size:0.9rem;" data-astro-cid-4n2iepyf>Compares JSON or raw binary (f32/f16/bf16/i32/u32/i64/u8) golden-dump logits in bitwise --exact-0bit or float tolerance modes.</p> <div class="code-block" data-astro-cid-4n2iepyf> <div class="code-header" data-astro-cid-4n2iepyf> <span data-astro-cid-4n2iepyf>CLI usage</span> <button type="button" class="copy-btn" data-copy-target="runner-cmd-3" data-astro-cid-4n2iepyf>Copy</button> </div> <pre data-astro-cid-4n2iepyf><code id="runner-cmd-3" data-astro-cid-4n2iepyf>python3 runners/golden_compare.py --reference ref.json --candidate cand.json --exact-0bit</code></pre> </div> </div><div class="card" style="padding:20px 22px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;" data-astro-cid-4n2iepyf> <h3 class="mono" style="font-size:1.02rem;color:var(--spec);" data-astro-cid-4n2iepyf>runners/validate_matrix.py</h3> <span class="pill" data-astro-cid-4n2iepyf>stdlib only</span> </div> <p style="margin:0 0 12px;color:var(--text-2);font-size:0.9rem;" data-astro-cid-4n2iepyf>Validates engine-parity.yaml schema, cell key parity, and live repository HEAD / submodule SHA drift with pure Python 3 stdlib.</p> <div class="code-block" data-astro-cid-4n2iepyf> <div class="code-header" data-astro-cid-4n2iepyf> <span data-astro-cid-4n2iepyf>CLI usage</span> <button type="button" class="copy-btn" data-copy-target="runner-cmd-4" data-astro-cid-4n2iepyf>Copy</button> </div> <pre data-astro-cid-4n2iepyf><code id="runner-cmd-4" data-astro-cid-4n2iepyf>python3 runners/validate_matrix.py --live-repos</code></pre> </div> </div> </div> </div> </section>  <section class="section" id="contracts" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <div class="section-header" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <span class="eyebrow" data-astro-cid-4n2iepyf>Math Specifications</span> <h2 class="section-title" data-astro-cid-4n2iepyf>Consolidated Per-Model Math &amp; Serving Contracts</h2> <p class="section-sub" data-astro-cid-4n2iepyf>
+Rendered directly from <code data-astro-cid-4n2iepyf>contracts/*.md</code> at build time.
+</p> </div> </div> <div class="contract-tabs" id="contract-tabs" role="tablist" aria-label="Model contracts" data-astro-cid-4n2iepyf> <button type="button" role="tab" class="contract-tab is-active" aria-selected="true" data-tab="deepseek_v41" data-astro-cid-4n2iepyf> <strong data-astro-cid-4n2iepyf>deepseek_v41</strong> <span data-astro-cid-4n2iepyf>CSA2 + Engram + EXL3 Grouped MoE</span> </button><button type="button" role="tab" class="contract-tab" aria-selected="false" data-tab="inkling2" data-astro-cid-4n2iepyf> <strong data-astro-cid-4n2iepyf>inkling2</strong> <span data-astro-cid-4n2iepyf>Looped MoE · 48 visits · 1M context</span> </button><button type="button" role="tab" class="contract-tab" aria-selected="false" data-tab="muse_glimmer" data-astro-cid-4n2iepyf> <strong data-astro-cid-4n2iepyf>muse_glimmer</strong> <span data-astro-cid-4n2iepyf>NVFP4 + Parallel-Block DFlash-2 Tree Verify · 30B</span> </button><button type="button" role="tab" class="contract-tab" aria-selected="false" data-tab="nemochonk" data-astro-cid-4n2iepyf> <strong data-astro-cid-4n2iepyf>nemochonk</strong> <span data-astro-cid-4n2iepyf>Tekken v15 · MXFP4 MoE + FP8 Trunk · 95B-A7B</span> </button><button type="button" role="tab" class="contract-tab" aria-selected="false" data-tab="qwen4" data-astro-cid-4n2iepyf> <strong data-astro-cid-4n2iepyf>qwen4</strong> <span data-astro-cid-4n2iepyf>Hybrid Gated DeltaNet + Sparse QSA MoE · 35B-A3B</span> </button> </div> <div class="card contract-panel" role="tabpanel" data-panel="deepseek_v41" style data-astro-cid-4n2iepyf> <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <h3 style="font-size:1.35rem;" data-astro-cid-4n2iepyf>DeepSeek-V4.1-Flash-1214 (deepseek-v41)</h3> <div class="mono" style="font-size:0.78rem;color:var(--text-2);margin-top:4px;" data-astro-cid-4n2iepyf>contracts/deepseek_v41.md</div> </div> <a class="btn btn-secondary" href="https://github.com/jkuepker/engine-spec/blob/main/contracts/deepseek_v41.md" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:0.8rem;" data-astro-cid-4n2iepyf>
+Source on GitHub ↗
+</a> </div> <div class="prose" data-astro-cid-4n2iepyf><p>Canonical cross-engine math, tokenizer, KV layout, quantization, speculative decoding, and verification-gate contract. Every figure below is grounded in live repository sources; fields not pinned in repo docs are marked <code>TBD</code>.</p>
+<p><strong>Primary Sources:</strong></p>
+<ul>
+<li><code>stator/docs/plans/2026-12-16-deepseek-v41-math-contracts.md</code></li>
+<li><code>armature/src/tokenizer/deepseek_v41_specials.hpp</code></li>
+<li><code>engine-parity.yaml</code></li>
+</ul>
+<hr>
+<h2>1. Architecture &amp; Geometry (Text-Only v1)</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>vocab_size</code> (<code>V</code>)</td>
+<td align="right"><code>129280</code></td>
+<td><code>bos=0</code>, <code>eos=1</code>, <code>pad=2</code>, <code>image_token_id=129264</code></td>
+</tr>
+<tr>
+<td><code>hidden_size</code> (<code>D</code>)</td>
+<td align="right"><code>5120</code></td>
+<td><code>D / 128 = 40</code> Hadamard blocks</td>
+</tr>
+<tr>
+<td><code>num_hidden_layers</code> (<code>L</code>)</td>
+<td align="right"><code>40</code></td>
+<td>Encoder <code>0..19</code>, Decoder <code>20..39</code></td>
+</tr>
+<tr>
+<td><code>num_attention_heads</code> (<code>H</code>)</td>
+<td align="right"><code>64</code></td>
+<td><code>TP=2</code>: <code>32</code> / rank</td>
+</tr>
+<tr>
+<td><code>num_key_value_heads</code> / <code>head_dim</code></td>
+<td align="right"><code>1</code> / <code>512</code></td>
+<td>Shared <code>K = V</code> latent row; <code>448</code> NoPE + <code>64</code> RoPE</td>
+</tr>
+<tr>
+<td><code>q_lora_rank</code> / <code>o_lora_rank</code></td>
+<td align="right"><code>1280</code> / <code>1024</code></td>
+<td><code>o_groups = 8</code> (<code>wo_a.slice.g: 4096-&gt;1024</code>, <code>wo_b: 8192-&gt;5120</code>)</td>
+</tr>
+<tr>
+<td><code>rms_norm_eps</code></td>
+<td align="right"><strong><code>1e-20</code></strong></td>
+<td>Norms, mHC norms, compressor, indexer <code>k_norm</code>, Engram gate norm</td>
+</tr>
+<tr>
+<td><code>max_position_embeddings</code></td>
+<td align="right"><code>1048576</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rope_theta</code> / <code>compress_rope_theta</code></td>
+<td align="right"><code>10000</code> / <code>160000</code></td>
+<td>YaRN (<code>factor=16, orig=65536, beta_fast=32, beta_slow=1</code>) on <code>ratio &gt; 0</code></td>
+</tr>
+<tr>
+<td><code>sliding_window</code> (<code>W_swa</code>)</td>
+<td align="right"><code>128</code></td>
+<td><code>[max(lo, q-127), q]</code> inclusive</td>
+</tr>
+<tr>
+<td><code>compress_ratios</code></td>
+<td align="right"><code>[0,0, 2×18, 1×20, 0×3]</code></td>
+<td><code>0</code> = SWA only (<code>0,1,mtp.0..2</code>); <code>2</code> = encoder <code>2..19</code>; <code>1</code> = decoder <code>20..39</code></td>
+</tr>
+<tr>
+<td><code>kv_source_layer_ids</code></td>
+<td align="right"><code>[2, 8, 14, 20]</code></td>
+<td>Shared compressed KV cache</td>
+</tr>
+<tr>
+<td><code>index_source_layer_ids</code></td>
+<td align="right"><code>[2, 8, 14, 20, 24, 28, 32, 36]</code></td>
+<td>Lightning indexer: <code>n_heads=32, hd=128, topk=512</code></td>
+</tr>
+<tr>
+<td><code>candidate_source_layer_id</code></td>
+<td align="right"><code>20</code></td>
+<td>Top <code>2048</code> blocks of size <code>8</code> (<code>16384</code> positions)</td>
+</tr>
+<tr>
+<td><code>hc_mult</code> / <code>sinkhorn_iters</code> / <code>hc_eps</code></td>
+<td align="right"><code>4</code> / <code>20</code> / <code>1e-6</code></td>
+<td>Delayed mHC; <code>hc_post_alpha = 2.0</code></td>
+</tr>
+<tr>
+<td>MoE</td>
+<td align="right"><code>384</code> routed (<code>top-6</code>) + <code>1</code> shared</td>
+<td><code>moe_intermediate = 2304</code>, <code>routed_scaling = 1.5</code>, <code>swiglu_limit = 10.0</code></td>
+</tr>
+<tr>
+<td>Engram</td>
+<td align="right"><code>layers [1, 14]</code>, <code>max_ngram = 4</code>, <code>vocab = 16M</code>, <code>8</code> heads × <code>256</code></td>
+<td><code>95 GiB/rank</code> local NVMe shards (<code>engram-l{1,14}-r{0,1}of2.bin</code>)</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Ignored tensors (<code>--skip-vision</code>):</strong> <code>vision.*</code>, <code>aligner.*</code>, <code>image_*</code>, <code>*.ffn.gate.bias_vl</code>, <code>*.attn.compressor.ape</code>.</li>
+<li><strong>Engine matrix (<code>engine-parity.yaml</code>):</strong> <code>stator</code> (<code>supported</code>, <code>2× GB10</code> <code>TP=2</code>), <code>magneto</code> (<code>not_applicable</code> — exceeds 64 GiB VRAM), <code>dynamo</code> (<code>not_applicable</code> — single Mac workstation).</li>
+</ul>
+<h2>2. Tokenizer &amp; Control Literals</h2>
+<ul>
+<li><strong>Loader / pre-tokenizer:</strong> Byte-level BPE (<code>128000</code> BPE ranks + <code>1280</code> added = <code>129280</code>, <code>127741</code> merges; <code>armature/src/tokenizer/deepseek_v41_loader.cpp</code>, <code>pretok_deepseek_v41.cpp</code>).</li>
+<li><strong>Key literals</strong> (resolved by literal): <code>&lt;｜begin▁of▁sentence｜&gt;</code>, <code>&lt;｜end▁of▁sentence｜&gt;</code>, <code>&lt;｜▁pad▁｜&gt;</code>, <code>&lt;｜User｜&gt;</code>, <code>&lt;｜Assistant｜&gt;</code>, <code>&lt;｜System｜&gt;</code>, <code>&lt;｜latest_reminder｜&gt;</code>, <code>&lt;think&gt;</code>, <code>&lt;/think&gt;</code>, <code>｜DSML｜</code>.</li>
+<li><strong>DSML spacing requirement:</strong> V4.1 uses <strong>spaced</strong> tag names (<code>&lt;｜DSML｜ calls&gt;</code>, <code>&lt;｜DSML｜ invoke name=&quot;…&quot;&gt;</code>, <code>&lt;｜DSML｜ parameter name=&quot;…&quot; string=&quot;true|false&quot;&gt;</code>).</li>
+</ul>
+<h2>3. KV / State Layout</h2>
+<ul>
+<li>Shared latent KV (<code>1</code> KV head × <code>512</code> dim) owned by <code>kv_source_layer_ids = [2, 8, 14, 20]</code>.</li>
+<li>SWA layers maintain window <code>128</code>; compressed ratios <code>2</code> (<code>2..19</code>) and <code>1</code> (<code>20..39</code>).</li>
+<li>Lightning indexer cache on <code>index_source_layer_ids</code>.</li>
+</ul>
+<h2>4. Quantization Tiers (<code>Mia-AiLab-EXL3-2.5bpw</code>, <code>171.27 GiB</code>)</h2>
+<ul>
+<li><strong>EXL3 v1.7.1 <code>mul1</code> (<code>0x83DCD12D</code>), block-128 Sylvester WHT:</strong></li>
+<li><code>2.5 bpw</code>: backbone routed experts (<code>layers.0..39.ffn.experts.*</code>)</li>
+<li><code>3.0 bpw</code>: DSpark <code>mtp.0..2</code> EXL3 tensors</li>
+<li><code>5.0 bpw</code>: backbone attention linears + shared experts</li>
+<li><code>6.0 bpw</code>: <code>lm_head</code> (<code>5120 -&gt; 129280</code>) + indexer <code>wq_b</code> (<code>1280 -&gt; 4096</code>)</li>
+<li><strong>Plain <code>F16</code> linears (NOT EXL3 in 1214):</strong> <code>engram.wkv</code>, <code>compressor.wkv</code>, <code>compressor.wgate</code>, <code>indexer.wk</code>.</li>
+<li><strong><code>TP=2</code> rule:</strong> split boundaries along <code>K</code> or <code>N</code> MUST be multiples of <code>128</code> (<code>8</code> trellis tiles of <code>16</code>).</li>
+<li><strong>Other listed quants (<code>engine-parity.yaml</code>):</strong> <code>NVFP4</code>, <code>FP8</code>.</li>
+</ul>
+<h2>5. Speculative Decoding (<code>DSpark</code> <code>mtp.0..2</code>)</h2>
+<ul>
+<li><code>3</code> MTP layers, <code>dspark_block_size = 5</code>, <code>noise_id = 128799</code>, <code>target_layer_ids = [37, 38, 39]</code>, <code>markov_rank = 256</code>, <code>128</code> routed experts (<code>top-3</code>) + <code>1</code> shared.</li>
+<li>Markov head: <code>markov_w1</code> (<code>BF16 [129280, 256]</code>), <code>markov_w2</code> (<code>F16 -&gt; BF16 [129280, 256]</code>), <code>confidence_head.proj</code> (<code>F16 -&gt; F32 [5376]</code>).</li>
+</ul>
+<h2>6. Verification Gates &amp; Recorded Baselines</h2>
+<ul>
+<li><strong>Reference oracle:</strong> <code>stator/tools/eval/dsv41_reference.py</code>.</li>
+<li><strong><code>KL21</code> / <code>T=0</code> / BetterBench / GSM8K baselines:</strong> <code>TBD</code> (<code>engine-parity.yaml</code> has <code>betterbench_tok_s: null</code>, <code>gsm8k: null</code> on <code>stator</code>).</li>
+</ul>
+</div> </div><div class="card contract-panel" role="tabpanel" data-panel="inkling2" style="display:none;" data-astro-cid-4n2iepyf> <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <h3 style="font-size:1.35rem;" data-astro-cid-4n2iepyf>Inkling-2-Mini (inkling-2-mini)</h3> <div class="mono" style="font-size:0.78rem;color:var(--text-2);margin-top:4px;" data-astro-cid-4n2iepyf>contracts/inkling2.md</div> </div> <a class="btn btn-secondary" href="https://github.com/jkuepker/engine-spec/blob/main/contracts/inkling2.md" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:0.8rem;" data-astro-cid-4n2iepyf>
+Source on GitHub ↗
+</a> </div> <div class="prose" data-astro-cid-4n2iepyf><p>Canonical cross-engine math, tokenizer, KV layout, quantization, speculative decoding, and verification-gate contract. Every figure below is grounded in live repository sources; fields not pinned in repo docs are marked <code>TBD</code>.</p>
+<p><strong>Primary Sources:</strong></p>
+<ul>
+<li><code>dynamo/src/models/inkling2/inkling2_constants.hpp</code></li>
+<li><code>armature/src/tokenizer/inkling2_specials.hpp</code></li>
+<li><code>dynamo/scripts/verify_m1_parity.py</code></li>
+<li><code>magneto/STATE.md</code> (§2.1 <code>v0.5.0</code> / <code>v0.4.0</code> baselines)</li>
+<li><code>engine-parity.yaml</code></li>
+</ul>
+<hr>
+<h2>1. Architecture &amp; Geometry (<code>inkling2_loop</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hidden_size</code></td>
+<td align="right"><code>2304</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>num_layers</code> (physical)</td>
+<td align="right"><code>24</code></td>
+<td><code>core_start = 6</code>, <code>core_end = 18</code> (12 core layers)</td>
+</tr>
+<tr>
+<td><code>num_passes</code> / <code>num_visits</code></td>
+<td align="right"><code>3</code> / <code>48</code></td>
+<td>6 prelude + 12×3 core + 6 coda</td>
+</tr>
+<tr>
+<td>Full vs Local attention visits</td>
+<td align="right"><code>8</code> / <code>40</code></td>
+<td>Full layers <code>{5, 11, 17, 23}</code>, full visits <code>{5, 11, 17, 23, 29, 35, 41, 47}</code></td>
+</tr>
+<tr>
+<td><code>num_q_heads</code> / <code>num_kv_heads</code> / <code>head_dim</code></td>
+<td align="right"><code>24</code> / <code>8</code> / <code>128</code></td>
+<td>GQA ratio <code>3:1</code></td>
+</tr>
+<tr>
+<td><code>d_rel</code> / <code>rel_extent</code> / <code>sliding_window</code></td>
+<td align="right"><code>16</code> / <code>1024</code> / <code>1024</code></td>
+<td><code>sconv_kernel = 4</code> (<code>history = 3</code>)</td>
+</tr>
+<tr>
+<td><code>attn_res_block_size</code></td>
+<td align="right"><code>6</code></td>
+<td><code>max_attn_res_sources = 5</code></td>
+</tr>
+<tr>
+<td><code>num_experts</code> / <code>top_k_experts</code> / <code>intermediate_size</code></td>
+<td align="right"><code>128</code> / <code>8</code> / <code>1152</code></td>
+<td><code>w13</code> rows <code>2304</code> (<code>[0..1152)=gate</code>, <code>[1152..2304)=up</code>)</td>
+</tr>
+<tr>
+<td><code>vocab_size_real</code> / <code>vocab_size_padded</code></td>
+<td align="right"><code>200058</code> / <code>201024</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rms_norm_eps</code> / <code>src_eps</code></td>
+<td align="right"><code>1e-6</code> / <code>1e-6</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>qk_l2_clip</code> / <code>rel_l2_clip</code></td>
+<td align="right"><code>22.627416997969522</code> (<code>16√2</code>) / <code>8.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mlp_gate_softcap</code> / <code>mlp_up_softcap</code></td>
+<td align="right"><code>4.0</code> / <code>25.0</code></td>
+<td><code>route_scale = 8.0</code></td>
+</tr>
+<tr>
+<td><code>final_logit_softcap</code></td>
+<td align="right"><code>30.0</code></td>
+<td><code>log_scaling_n_floor = 8192</code>, <code>log_scaling_alpha = 0.1</code></td>
+</tr>
+</tbody></table>
+<h2>2. Tokenizer &amp; Control Literals</h2>
+<ul>
+<li><strong>Loader / family:</strong> <code>tiktoken</code> (<code>o200k</code> pre-tokenizer) in <code>armature/src/tokenizer/tiktoken_loader.cpp</code>; literals resolved dynamically from checkpoint vocab.</li>
+<li><strong>Canonical special IDs</strong> (<code>0..199997</code> BPE, <code>199998..200057</code> specials):</li>
+<li><code>&lt;|endoftext|&gt;</code> (PAD): <code>199999</code></li>
+<li><code>&lt;|message_user|&gt;</code> / <code>&lt;|message_model|&gt;</code> / <code>&lt;|message_system|&gt;</code> / <code>&lt;|message_tool|&gt;</code>: <code>200000</code> / <code>200001</code> / <code>200002</code> / <code>200003</code></li>
+<li><code>&lt;|content_text|&gt;</code> / <code>&lt;|content_image|&gt;</code> / <code>&lt;|content_thinking|&gt;</code>: <code>200004</code> / <code>200005</code> / <code>200008</code></li>
+<li><code>&lt;|content_model_end_sampling|&gt;</code> (ONLY stop token): <code>200006</code></li>
+<li><code>&lt;|end_message|&gt;</code> (block delimiter, NOT stop): <code>200010</code></li>
+<li><code>&lt;|content_tool_error|&gt;</code> / <code>&lt;|content_xml|&gt;</code>: <code>200022</code> / <code>200024</code></li>
+<li><code>&lt;|content_invoke_tool_json|&gt;</code> / <code>&lt;|content_invoke_tool_text|&gt;</code>: <code>200049</code> / <code>200057</code></li>
+</ul>
+<h2>3. KV / State Layout &amp; Prefix Resume</h2>
+<ul>
+<li><strong>Paged full attention:</strong> <code>8</code> full visits × <code>8</code> KV heads × <code>128</code> <code>head_dim</code>.</li>
+<li><strong>Quantized KV anchor protection:</strong> <code>kSinkAnchorTokens = 4</code> (<code>[0..4)</code> kept BF16), <code>kHotTailTokens = 64</code> (recent 64 tokens kept BF16 before slab flush).</li>
+<li><strong>Prefix resume backoff:</strong> <code>kMinPrefillPassRows = 17</code>, <code>kMaxResumeBackoff = 16</code>.</li>
+<li><strong>Snapshot codec:</strong> <code>kSnapshotLayoutVersion = 1</code> (sectioned SWA/CONV/DSPK/HOTB payload; salted into build fingerprint alongside <code>model_family</code> and <code>format_version</code>).</li>
+</ul>
+<h2>4. Quantization Tiers</h2>
+<ul>
+<li><strong><code>.dynamo</code> bundle tiers (<code>WeightTier</code>):</strong></li>
+<li><code>Native (0)</code>: NVFP4 layers <code>0..19</code> + MXFP8 layers <code>20..23</code> + BF16 dense/unembed</li>
+<li><code>P12 (1)</code>: P12 (12.016 bpw) on <code>in_proj</code>/<code>wo</code>/unembed/ctrl + FP8 HeadScreen</li>
+<li><code>FP8Attn (2)</code>: per-row FP8 main attn/unembed, P12 ctrl</li>
+<li><code>Turbo (3)</code> (<code>turbo-v5</code>): AWQ+GPTQ NVFP4 main attn + per-row FP8 sensitive/head/ctrl</li>
+<li><code>EXL3 (4)</code>: EXL3 2.5 bpw <code>mcg</code> trellis MoE experts + per-row FP8 dense/unembed</li>
+<li><strong>FITQ tiers (on <code>magneto</code>):</strong> <code>FITQ-2.89bpw</code>, <code>FITQ-4.70bpw</code></li>
+<li><strong>Engine matrix (<code>engine-parity.yaml</code>):</strong> <code>magneto</code> (supported), <code>dynamo</code> (supported), <code>stator</code> (supported: <code>NVFP4</code>, <code>FP8</code>).</li>
+</ul>
+<h2>5. Speculative Decoding (<code>DSpark</code> / <code>DFlash2</code>)</h2>
+<ul>
+<li><strong>Built-in <code>DSpark</code> (<code>MTP7</code>):</strong> <code>3</code> layers, <code>intermediate = 9216</code>, <code>block_size = 8</code> (<code>max_draft = 7</code>), <code>markov_rank = 256</code> (<code>top_k = 64</code>), <code>rope_theta = 1e6</code>, <code>local_window = 1024</code> (layers <code>0</code> and <code>2</code> local, layer <code>1</code> unbounded), <code>tap_visits = {5, 23, 41, 48}</code>.</li>
+<li><strong>External drafters:</strong> <code>dflash2-nvfp4-qat</code>, <code>dflash2-6.00bpw</code> (<code>magneto</code>); <code>dflash2</code>, <code>dspark</code> (<code>dynamo</code>); <code>dflash</code> (<code>stator</code>).</li>
+<li><strong>Draft weight tiers:</strong> <code>BF16 (532.8 MB)</code>, <code>FP8 (271.7 MB)</code>, <code>NVFP4_Sidecar (154.5 MB body + 259.4 MB draft lm_head)</code>.</li>
+</ul>
+<h2>6. Verification Gates &amp; Recorded Baselines</h2>
+<ul>
+<li><strong>Gate <code>g2</code> (oracle W4A16, <code>verify_golden.py</code>):</strong> short KL21 <code>&lt;= 4.0e-3</code> (misses <code>&lt;= 1</code>, top-1 <code>&gt;= 97%</code>), long KL21 <code>&lt;= 6.0e-3</code> (misses <code>&lt;= 2</code>, top-1 <code>&gt;= 97%</code>).</li>
+<li><strong>Gate <code>g3</code> (vLLM W4A4, <code>verify_golden.py</code>):</strong> short KL21 <code>&lt;= 1.05e-2</code> (<code>&lt;= 1</code> miss), long <code>&lt;= 1.65e-2</code> (<code>&lt;= 2</code> misses), 4k <code>&lt;= 1.40e-2</code> (<code>&lt;= 9</code> misses).</li>
+<li><strong><code>dynamo</code> v0.18.0 baselines (<code>verify_m1_parity.py</code>):</strong></li>
+<li><code>turbo-v5</code>: <code>mean_kl21 = 0.008687</code> (<code>0/364</code> confident misses)</li>
+<li><code>p12</code>: <code>mean_kl21 = 0.006295</code> (<code>top1 = 97.68%</code>, <code>0/364</code> misses)</li>
+<li><code>exl3</code>: <code>mean_kl21 = 0.053865</code></li>
+<li><strong>Test-1m attention gate (<code>verify_m1_parity.py</code>):</strong> BF16 cos <code>&gt;= 0.999995</code>, WHT-Q4 cos <code>&gt;= 0.9985</code>, <code>0</code> nonfinite.</li>
+<li><strong><code>T=0</code> parity:</strong> <code>100%</code> exact <code>--spec off == --spec &lt;mode&gt;</code> (<code>9/9</code> across 3 tiers × 3 prompts in <code>verify_m1_parity.py</code>).</li>
+<li><strong>GSM8K-25 baseline (<code>magneto</code>, <code>2x EP=2 FITQ 2.89bpw</code>):</strong> <code>0.960</code> @ <code>275.0 tok/s</code>. <code>dynamo</code> / <code>stator</code> BetterBench &amp; GSM8K entries: <code>TBD</code> in <code>engine-parity.yaml</code>.</li>
+</ul>
+</div> </div><div class="card contract-panel" role="tabpanel" data-panel="muse_glimmer" style="display:none;" data-astro-cid-4n2iepyf> <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <h3 style="font-size:1.35rem;" data-astro-cid-4n2iepyf>Muse-Glimmer-1.5-30B-NVFP4 (muse-glimmer-1.5-30b)</h3> <div class="mono" style="font-size:0.78rem;color:var(--text-2);margin-top:4px;" data-astro-cid-4n2iepyf>contracts/muse_glimmer.md</div> </div> <a class="btn btn-secondary" href="https://github.com/jkuepker/engine-spec/blob/main/contracts/muse_glimmer.md" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:0.8rem;" data-astro-cid-4n2iepyf>
+Source on GitHub ↗
+</a> </div> <div class="prose" data-astro-cid-4n2iepyf><p>Canonical cross-engine math, tokenizer, KV layout, quantization, speculative decoding, and verification-gate contract. Every figure below is grounded in live repository sources; fields not pinned in repo docs are marked <code>TBD</code>.</p>
+<p><strong>Primary Sources:</strong></p>
+<ul>
+<li><code>stator/docs/plans/2026-12-18-muse-glimmer-15-contract.md</code></li>
+<li><code>armature/src/tokenizer/muse_glimmer_specials.hpp</code></li>
+<li><code>stator/STATE.md</code> (Wave G1–G10, <code>main @ 7e22283</code>)</li>
+<li><code>dynamo/STATE.md</code> (<code>mg15-v1.0.0</code>, <code>main @ 490a435+</code>)</li>
+<li><code>engine-parity.yaml</code></li>
+</ul>
+<hr>
+<h2>1. Architecture &amp; Geometry (Text-Only v1)</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>num_hidden_layers</code> (<code>L</code>)</td>
+<td align="right"><code>52</code></td>
+<td><code>[SWA, SWA, SWA, Full] × 13</code> (<code>39</code> SWA + <code>13</code> Full)</td>
+</tr>
+<tr>
+<td><code>hidden_size</code> (<code>H</code>)</td>
+<td align="right"><code>6656</code></td>
+<td>Divisible by <code>128</code> and <code>16</code></td>
+</tr>
+<tr>
+<td><code>intermediate_size</code> (<code>I</code>)</td>
+<td align="right"><code>19968</code></td>
+<td>SwiGLU; <code>TP=2</code>: <code>9984</code> / rank</td>
+</tr>
+<tr>
+<td><code>num_attention_heads</code> / <code>num_kv_heads</code> / <code>head_dim</code></td>
+<td align="right"><code>32</code> / <code>2</code> / <code>128</code></td>
+<td>GQA <code>16:1</code>; <code>TP=2</code>: <code>16</code> Q / <code>1</code> KV per rank</td>
+</tr>
+<tr>
+<td><code>vocab_size</code> (<code>V</code>)</td>
+<td align="right"><code>202048</code></td>
+<td><code>tie_word_embeddings = false</code>; <code>TP=2</code>: <code>101024</code> / rank</td>
+</tr>
+<tr>
+<td><code>sliding_window</code></td>
+<td align="right"><code>2048</code></td>
+<td>On <code>l % 4 != 3</code> (<code>39</code> layers), inclusive <code>[max(0, pos-2047), pos]</code></td>
+</tr>
+<tr>
+<td><code>max_position_embeddings</code></td>
+<td align="right"><code>1048576</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rope_theta</code></td>
+<td align="right"><code>500000.0</code></td>
+<td>NeoX <code>rotate_half</code> on SWA (<code>l % 4 != 3</code>); <strong>NoPE</strong> on Full (<code>l % 4 == 3</code>)</td>
+</tr>
+<tr>
+<td><code>rms_norm_eps</code></td>
+<td align="right"><code>1e-5</code></td>
+<td><code>embed_norm</code>, <code>input_layernorm</code>, <code>pre_feedforward_layernorm</code>, QK norm, final <code>norm</code></td>
+</tr>
+<tr>
+<td><code>post_norm_eps</code></td>
+<td align="right"><strong><code>1e-8</code></strong></td>
+<td><code>post_attention_layernorm</code>, <code>post_feedforward_layernorm</code> (NOT <code>1e-5</code>)</td>
+</tr>
+<tr>
+<td><code>qk_scale_factor</code></td>
+<td align="right"><code>3.87</code></td>
+<td>Applied to <code>Q</code> after weightless QK RMSNorm (on top of <code>1/sqrt(128)</code>)</td>
+</tr>
+<tr>
+<td><code>output_multiplier</code></td>
+<td align="right"><code>0.19611613513818404</code></td>
+<td><code>1 / sqrt(6656 / 256)</code> — applied before softcap</td>
+</tr>
+<tr>
+<td><code>final_logit_softcapping</code></td>
+<td align="right"><code>20.0</code></td>
+<td><code>20 * tanh(logits * output_multiplier / 20)</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Norm flavor trap:</strong> <code>model.language_model.norm</code> is <strong>standard</strong> RMSNorm (<code>x * w</code>). All 4 per-layer norms (<code>input</code>, <code>post_attention</code>, <code>pre_feedforward</code>, <code>post_feedforward</code>) are <strong>centered</strong> RMSNorm (<code>x * (1 + w)</code>). Target <code>embed_tokens</code> applies weightless <code>RMSNorm_noscale(h, 1e-5)</code>; DFlash-2 drafter uses <strong>raw</strong> (un-normed) <code>embed_tokens</code>.</li>
+<li><strong>Vision tower (<code>model.vision_*</code>):</strong> skipped in text-only v1.</li>
+<li><strong>Note on family wire IDs:</strong> <code>stator</code> uses <code>ModelFamily::MuseGlimmer = 4</code> (<code>TokenizerKind = 5</code>); <code>dynamo</code> uses <code>ModelFamily::MuseGlimmer = 3</code> (<code>TokenizerKind = 4</code>) — adapters decode raw <code>family_wire</code> directly.</li>
+</ul>
+<h2>2. Tokenizer &amp; Control Literals (<code>glimmer_1_5</code>)</h2>
+<ul>
+<li><strong>Loader / pre-tokenizer:</strong> <code>o200k</code>-style <code>Split</code> + <code>ByteLevel(add_prefix_space=false, use_regex=false)</code>, <code>ignore_merges = true</code>.</li>
+<li><strong>Canonical special IDs (<code>vocab_size = 202048</code>):</strong></li>
+<li><code>&lt;|begin_of_text|&gt;</code> (BOS): <code>200000</code></li>
+<li><code>&lt;|end_of_text|&gt;</code> (EOS, stop): <code>200001</code></li>
+<li><code>&lt;|eom|&gt;</code>: <code>200007</code></li>
+<li><code>&lt;|eot|&gt;</code> (stop): <code>200008</code></li>
+<li><code>&lt;|finetune_right_pad|&gt;</code> (PAD): <code>200018</code></li>
+<li><code>&lt;|start|&gt;</code>: <code>200022</code></li>
+<li><code>&lt;|message|&gt;</code>: <code>200023</code></li>
+<li>DFlash-2 mask token: <code>201818</code></li>
+<li><strong>Channels:</strong> <code>to=self</code> → Reasoning, <code>to=commentary</code> / <code>to=user</code> → Content, <code>to=&lt;tool_name&gt;</code> with <code>&lt;atem:function_calls&gt;...&lt;/atem:function_calls&gt;</code> → tool call.</li>
+<li><strong><code>enable_thinking=false</code>:</strong> implemented in <code>armature</code> <code>muse_glimmer_template.cpp</code> (verified live on <code>stator</code> `` and <code>dynamo</code> <code>3ffa185</code>).</li>
+</ul>
+<h2>3. KV / State Layout</h2>
+<ul>
+<li><code>39</code> SWA layers (window <code>2048</code>) + <code>13</code> Full-attention layers (NoPE), <code>Hkv = 2</code>, <code>Dh = 128</code>.</li>
+<li>Physical pool sizing / quantization layout: <code>TBD</code> across peer engines (<code>magneto</code> not yet ported).</li>
+</ul>
+<h2>4. Quantization Tiers</h2>
+<ul>
+<li><strong>ModelOpt <code>NVFP4_G16</code>:</strong> low nibble = even col, high nibble = odd col, E2M1 LUT <code>{0, 0.5, 1, 1.5, 2, 3, 4, 6, -0,...}</code>, <code>w = e2m1 * fp8_e4m3(weight_scale[r, k/16]) * weight_scale_2</code>.</li>
+<li><strong>Checkpoints:</strong> target <code>17.43 GB</code> (<code>~15.6 GB</code> text-only), assistant <code>1.87 GB</code>.</li>
+<li><strong>Engine matrix (<code>engine-parity.yaml</code>):</strong> <code>stator</code> (supported: <code>NVFP4</code>, <code>MXF4-prefill-T1</code>), <code>dynamo</code> (<code>in_progress</code> in matrix; <code>STATE.md</code> records <code>mg15-v1.0.0</code> verified @ <code>490a435+</code>), <code>magneto</code> (<code>planned</code>).</li>
+</ul>
+<h2>5. Speculative Decoding (<code>DFlash-2</code>)</h2>
+<ul>
+<li><strong>Geometry:</strong> <code>5</code> layers, <code>H = 6656</code>, <code>I = 19968</code>, <code>Hq = 32</code>, <code>Hkv = 8</code> (<code>TP=2</code>: <code>16/4</code>), <code>Dh = 128</code>, <code>eps = 1e-5</code>, <code>rope_theta = 500000</code>, <code>sliding_window = 2048</code>, <code>is_causal = false</code>.</li>
+<li><strong>Block &amp; taps:</strong> <code>block_size = 16</code> (<code>max_draft_k = 15</code>), <code>mask_token_id = 201818</code>, <code>target_layer_ids = [1, 13, 25, 37, 49]</code>, <code>conv_kernel_size = 2</code>, <code>conv_group_size = 16</code>, <code>selector_rank = 256</code>, <code>selector_top_k = 16</code>.</li>
+<li><strong>Do-not-retry lesson (<code>engine-parity.yaml</code>):</strong> NEVER use <code>S=256</code> SVD drafter <code>lm_head</code> screen (<code>lm_head</code> is full-rank; acceptance collapses <code>4.92 -&gt; 1.97 tok/step</code>). Use <code>flat32</code> (<code>tree_nodes=31..32</code>) rather than best-first <code>smart_tree</code>.</li>
+</ul>
+<h2>6. Verification Gates &amp; Recorded Baselines</h2>
+<ul>
+<li><strong><code>stator</code> Wave D+E (<code>engine-parity.yaml</code>, <code>7c4fa52</code>):</strong> BB <code>64.7 tok/s</code> (<code>65.5</code> peak), GSM8K-50 <code>0.980</code> (<code>49/50</code>).</li>
+<li><strong><code>stator</code> Wave G10 (<code>STATE.md</code>, <code>7e22283</code>, ``):</strong> BB <code>89.80 tok/s</code> (<code>g10_pure_v6_bt2</code>; 3-run <code>bt2</code> mean <code>86.4 tok/s</code>), GSM8K-50 <code>0.980</code> (<code>49/50</code>), <code>T=0</code> <code>3/3</code> exact with <code>STATOR_NO_MG_TREE_ATTN_MMA=1</code> (default <code>tree_attn_mma=1</code>: <code>0/3</code> expected few-ulp tiling delta).</li>
+<li><strong><code>dynamo</code> <code>mg15-v1.0.0</code> (<code>STATE.md</code>, <code>#20417/#20418/#20420</code>):</strong> <code>G1a</code> <code>3/3</code> bit-identical, <code>G1b</code>/<code>G3</code> <code>10/10</code> <code>0-bit</code> parity, GSM8K-25 <code>--thinking on</code> <code>0.960</code> (<code>24/25</code>), BB <code>21.1 tok/s</code> (<code>suffix+dflash2</code>).</li>
+<li><strong><code>KL21</code> canonical thresholds:</strong> <code>TBD</code> (no numeric gate ceiling pinned in repo docs yet).</li>
+</ul>
+</div> </div><div class="card contract-panel" role="tabpanel" data-panel="nemochonk" style="display:none;" data-astro-cid-4n2iepyf> <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <h3 style="font-size:1.35rem;" data-astro-cid-4n2iepyf>NemoChonk-Nano-95B-A7B-Preview (nemochonk-95b-a7b)</h3> <div class="mono" style="font-size:0.78rem;color:var(--text-2);margin-top:4px;" data-astro-cid-4n2iepyf>contracts/nemochonk.md</div> </div> <a class="btn btn-secondary" href="https://github.com/jkuepker/engine-spec/blob/main/contracts/nemochonk.md" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:0.8rem;" data-astro-cid-4n2iepyf>
+Source on GitHub ↗
+</a> </div> <div class="prose" data-astro-cid-4n2iepyf><p>Canonical cross-engine math, tokenizer, KV layout, quantization, speculative decoding, and verification-gate contract. Every figure below is grounded in live repository sources; fields not pinned in repo docs are marked <code>TBD</code>.</p>
+<p><strong>Primary Sources:</strong></p>
+<ul>
+<li><code>magneto/docs/plans/2026-12-18-nemochonk-architecture.md</code></li>
+<li><code>armature/src/tokenizer/nemochonk_specials.hpp</code></li>
+<li><code>magneto/STATE.md</code></li>
+<li><code>engine-parity.yaml</code></li>
+</ul>
+<hr>
+<h2>1. Architecture &amp; Geometry (Text-Only v1)</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dim</code></td>
+<td align="right"><code>3072</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vocab_size</code></td>
+<td align="right"><code>262144</code></td>
+<td><code>unemb_logits_in_fp32 = true</code></td>
+</tr>
+<tr>
+<td>Hybrid layer pattern</td>
+<td align="right"><code>72</code> sublayers → <code>40</code> blocks</td>
+<td><code>32</code> GDP (<code>M</code>) + <code>8</code> DSA (<code>*</code>), <code>4</code> dense FFNs (<code>-</code>), <code>28</code> Shortcut Latent MoEs (<code>E</code>)</td>
+</tr>
+<tr>
+<td>Pattern string</td>
+<td align="right"><code>M-M-M*EMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEM*EMEM-M-</code></td>
+<td>DSA sublayers <code>{5,12,21,30,39,48,57,64}</code>; dense FFNs <code>{1,3,69,71}</code></td>
+</tr>
+<tr>
+<td>Wide residual</td>
+<td align="right"><code>num_residuals = 3</code>, <code>wide_embedding = false</code>, <code>max_forget = 0.1</code></td>
+<td><code>w[s] = 2*sigmoid(write_logit[s])</code>, <code>r[s] = 1 - 0.1*sigmoid(-retention_logit[s])</code></td>
+</tr>
+<tr>
+<td>GDP (32 layers)</td>
+<td align="right"><code>n_qk = 24</code>, <code>n_v = 24</code>, <code>d_k = 128</code>, <code>d_v = 64</code>, <code>H_r = 3</code>, <code>conv = 4</code></td>
+<td>Rank-3 Householder recurrence on FP32 <code>S[h, 64, 128]</code></td>
+</tr>
+<tr>
+<td>DSA Sparse MQA (8 layers)</td>
+<td align="right">NoPE, <code>n_q = 16</code>, <code>n_kv = 1</code>, <code>hd = 256</code>, <code>scale = 1/16</code></td>
+<td>Indexer: <code>4</code> heads × <code>128</code>, <code>topk = 2048</code>, <code>eps = 1e-6</code>, full LayerNorm</td>
+</tr>
+<tr>
+<td>Dense FFN (4 layers)</td>
+<td align="right"><code>dim = 3072</code>, <code>hidden = 12288</code></td>
+<td><code>clamped_relu2(x) = max(0, 16 * tanh(x / 16))^2</code></td>
+</tr>
+<tr>
+<td>Shortcut Latent MoE (28 layers)</td>
+<td align="right"><code>512</code> routed (<code>top-10</code>) + shared (<code>3072-&gt;4096-&gt;3072</code>)</td>
+<td><code>down_proj 3072-&gt;768</code>; router <code>sigmoid + bias</code>, scale <code>3.16f</code>, lower ID tie-break</td>
+</tr>
+<tr>
+<td><code>rms_norm_eps</code></td>
+<td align="right"><code>1e-5</code></td>
+<td>Gated RMSNorm (<code>norm_before_gate = false</code>, <code>group_size = 64</code>, <code>silu</code>)</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Vision encoder (<code>3.110 GiB</code>):</strong> skipped; text-only footprint <code>55.83 GiB</code> (<code>44.625 GiB</code> MXFP4 experts + <code>4.133 GiB</code> attn/GDP + <code>3.0 GiB</code> embed/output + <code>1.395 GiB</code> shared MoE + <code>0.596 GiB</code> dense FFNs).</li>
+<li><strong>Engine matrix (<code>engine-parity.yaml</code>):</strong> <code>magneto</code> (<code>supported</code>, <code>2× R9700 TP=2</code>), <code>dynamo</code> (<code>planned</code> — disk space constraint at matrix write time; <code>dynamo/STATE.md</code> notes <code>~1.3 TiB</code> free now), <code>stator</code> (<code>planned</code> — <code>DGX Spark (Node 2) /mnt/models</code> NFS hung).</li>
+</ul>
+<h2>2. Tokenizer &amp; Control Literals (Mistral Tekken v15)</h2>
+<ul>
+<li><strong>Loader:</strong> <code>armature/src/tokenizer/nemochonk_loader.cpp</code> (<code>default_num_special_tokens = 1000</code>).</li>
+<li><strong>Fixed control IDs:</strong></li>
+<li><code>&lt;unk&gt;</code>: <code>0</code>, <code>&lt;s&gt;</code> (BOS): <code>1</code>, <code>&lt;/s&gt;</code> (EOS): <code>2</code></li>
+<li><code>[INST]</code> / <code>[/INST]</code>: <code>3</code> / <code>4</code></li>
+<li><code>[AVAILABLE_TOOLS]</code> / <code>[/AVAILABLE_TOOLS]</code>: <code>5</code> / <code>6</code></li>
+<li><code>[TOOL_RESULTS]</code> / <code>[/TOOL_RESULTS]</code>: <code>7</code> / <code>8</code></li>
+<li><code>[TOOL_CALLS]</code>: <code>9</code>, <code>[IMG]</code>: <code>10</code>, <code>&lt;pad&gt;</code>: <code>11</code></li>
+<li><code>[SYSTEM_PROMPT]</code> / <code>[/SYSTEM_PROMPT]</code>: <code>17</code> / <code>18</code></li>
+<li>Other control tokens (<code>[THINK]</code>, <code>[/THINK]</code>, <code>[ARGS]</code>, <code>[CALL_ID]</code>,...) resolved by literal.</li>
+</ul>
+<h2>3. KV / State Layout (<code>2× R9700 TP=2</code>)</h2>
+<ul>
+<li><strong>BF16 trunk + MXFP4:</strong> <code>~27.2 GiB/card</code> (<code>+0.875 GiB</code> MTP), <code>256 MiB</code> KV + <code>12 MiB</code> GDP state at <code>32K/slot</code>.</li>
+<li><strong>FP8 trunk + MXFP4 (<code>STATE.md</code>):</strong> <code>27.16 GiB/rank</code> base (<code>28.04 GiB/rank</code> with <code>MTP depth=3</code>), leaving <code>2,876</code> (<code>spec=off</code>) / <code>1,432</code> (<code>spec=mtp</code>) FP8 KV pages.</li>
+<li><strong>DSA attention:</strong> exact dense MQA for <code>context &lt;= 2048</code>, sparse <code>top-2048</code> above <code>2048</code>; always BF16 attention + FP32 accumulation (never FP8 attention).</li>
+</ul>
+<h2>4. Quantization Tiers</h2>
+<ul>
+<li><strong>Routed MoE experts:</strong> OCP <code>MXFP4</code> E2M1 + UE8M0 block-32 (<code>[512, 2048, 384]</code> U8 <code>w1</code>, <code>[512, 768, 1024]</code> U8 <code>w2</code> per card at <code>TP=2</code>).</li>
+<li><strong>Trunk / <code>lm_head</code>:</strong> BF16 or FP8 per-row (<code>qscale_weight</code> saves <code>~2.0 GiB/rank</code>).</li>
+<li><strong>KV cache:</strong> <code>FP8-KV</code> (with BF16 attention math).</li>
+</ul>
+<h2>5. Speculative Decoding (<code>MTP depth=3</code>)</h2>
+<ul>
+<li><code>mtp_layers.0.*</code>, <code>mtp_linear</code>, <code>mtp_norm*</code>: <code>1.749 GiB</code> total (<code>0.875 GiB/card</code>).</li>
+<li>Matrix drafter: <code>mtp-depth3</code> (<code>magneto</code>).</li>
+</ul>
+<h2>6. Verification Gates &amp; Recorded Baselines</h2>
+<ul>
+<li><strong>G0-N:</strong> <code>-Wall -Wextra -Werror</code> (<code>0</code> warnings), <code>100% PRIV=0, VSP=0, SSP=0</code>, <code>global_inv=0</code>, kernel unit parity vs FP64 CPU ref.</li>
+<li><strong>G1-N (<code>nemochonk-tiny</code>):</strong> <code>max_abs_diff &lt; 2e-2</code> BF16, <code>nonfinite == 0</code>.</li>
+<li><strong>G2-N (<code>magneto</code> <code>2× R9700 TP=2</code>, <code>engine-parity.yaml</code> + <code>STATE.md</code>):</strong></li>
+<li>VRAM <code>&lt; 29.5 GiB/card</code>, <code>0</code> non-finite outputs, <code>T=0</code> <code>100%</code> bitwise <code>spec=off == spec=mtp</code></li>
+<li>BetterBench: <code>187.5 tok/s</code> (<code>82.1 ms</code> p99)</li>
+<li>GSM8K: <code>0.960</code> @ <code>191.5 tok/s</code> (``); PM-profile GSM8K: <code>0.990/0.990</code> @ <code>198.2 tok/s</code> (<code>7d8ef138</code>)</li>
+<li><strong><code>KL21</code> canonical threshold:</strong> <code>TBD</code> (no numeric ceiling pinned in repo docs yet).</li>
+</ul>
+</div> </div><div class="card contract-panel" role="tabpanel" data-panel="qwen4" style="display:none;" data-astro-cid-4n2iepyf> <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <h3 style="font-size:1.35rem;" data-astro-cid-4n2iepyf>Qwen4-35B-A3B (qwen4-35b-a3b)</h3> <div class="mono" style="font-size:0.78rem;color:var(--text-2);margin-top:4px;" data-astro-cid-4n2iepyf>contracts/qwen4.md</div> </div> <a class="btn btn-secondary" href="https://github.com/jkuepker/engine-spec/blob/main/contracts/qwen4.md" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:0.8rem;" data-astro-cid-4n2iepyf>
+Source on GitHub ↗
+</a> </div> <div class="prose" data-astro-cid-4n2iepyf><p>Canonical cross-engine math, tokenizer, KV layout, quantization, speculative decoding, and verification-gate contract. Every figure below is grounded in live repository sources; fields not pinned in repo docs are marked <code>TBD</code>.</p>
+<p><strong>Primary Sources:</strong></p>
+<ul>
+<li><code>dynamo/docs/plans/2026-12-04-qwen4-math-contracts.md</code></li>
+<li><code>armature/src/tokenizer/qwen4_specials.hpp</code></li>
+<li><code>dynamo/scripts/p6_parity_35b.sh</code></li>
+<li><code>stator/STATE.md</code> (<code>v0.25.0</code> / <code>v0.24.0</code>)</li>
+<li><code>magneto/STATE.md</code> (Phase 33)</li>
+<li><code>engine-parity.yaml</code></li>
+</ul>
+<hr>
+<h2>1. Architecture &amp; Geometry</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hidden_size</code> (<code>D</code>)</td>
+<td align="right"><code>2048</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vocab_size</code> (<code>V</code>)</td>
+<td align="right"><code>248320</code></td>
+<td><code>248044</code> BPE + <code>276</code> special/reserved</td>
+</tr>
+<tr>
+<td><code>num_hidden_layers</code> (<code>L</code>)</td>
+<td align="right"><code>40</code></td>
+<td><code>30</code> <code>linear_attention</code> (GDN) + <code>10</code> <code>full_attention</code> (QSA)</td>
+</tr>
+<tr>
+<td>Full attention layers (0-based)</td>
+<td align="right"><code>{3,7,11,15,19,23,27,31,35,39}</code></td>
+<td><code>full_attention_interval = 4</code></td>
+</tr>
+<tr>
+<td><code>num_attention_heads</code> / <code>num_kv_heads</code> / <code>head_dim</code></td>
+<td align="right"><code>16</code> / <code>2</code> / <code>256</code></td>
+<td>GQA ratio <code>8:1</code></td>
+</tr>
+<tr>
+<td>RoPE</td>
+<td align="right"><code>rope_theta = 1e7</code>, <code>partial_rotary_factor = 0.25</code></td>
+<td><code>64</code> rotary dims, <code>mrope_section = [11,11,10]</code>, interleaved</td>
+</tr>
+<tr>
+<td><code>max_position_embeddings</code></td>
+<td align="right"><code>1048576</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GatedDeltaNet (GDN)</td>
+<td align="right"><code>H_qk = 16</code>, <code>H_v = 32</code>, <code>d_k = d_v = 128</code>, <code>conv K = 4</code></td>
+<td><code>output_gate_type = sigmoid</code>, FP32 state</td>
+</tr>
+<tr>
+<td>MoE</td>
+<td align="right"><code>E = 256</code>, <code>top_k = 8</code>, <code>I = 512</code>, <code>shared I_s = 512</code></td>
+<td><code>norm_topk_prob = true</code></td>
+</tr>
+<tr>
+<td>Hyper-Connections (HC)</td>
+<td align="right"><code>hc_count = 4</code>, <code>hc_lowrank = 256</code></td>
+<td>Replaces <code>input_layernorm</code> / <code>post_attention_layernorm</code> / final <code>norm</code></td>
+</tr>
+<tr>
+<td>QSA Indexer</td>
+<td align="right"><code>n_heads = 4</code>, <code>kv_heads = 1</code>, <code>head_dim = 128</code>, <code>budget = 2048</code>, <code>compress_ratio = 4</code></td>
+<td></td>
+</tr>
+<tr>
+<td>PLE (n-gram embedding)</td>
+<td align="right"><code>ple_layer_ids = [2]</code> (<code>layers.1</code>), <code>dim = 2048</code>, <code>conv K = 4</code>, <code>ngram = 3</code>, <code>128</code> shards</td>
+<td><code>FP8 E4M3</code> + single BF16 <code>weight_scale</code>, <code>19.074 GiB</code> unwired</td>
+</tr>
+<tr>
+<td><code>rms_norm_eps</code> / <code>l2norm eps</code></td>
+<td align="right"><code>1e-6</code> / <code>1e-6</code></td>
+<td>PLE gate clamp <code>1e-6</code> inside <code>sqrt(max(|g|, 1e-6))</code></td>
+</tr>
+<tr>
+<td><code>tie_word_embeddings</code></td>
+<td align="right"><code>false</code></td>
+<td><code>embed_tokens</code> and <code>lm_head</code> both <code>[248320, 2048]</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Numerical invariants:</strong> FP32 accumulation for dots, reductions, norms, softmax, GDN state, conv, router, and HC mixes. Under <code>--strict-rows-exact</code>, GDN verify rows (<code>R = 1..8</code>) run the recurrent rule token-by-token (commit by replay) for bitwise <code>1-row == R-row</code> parity.</li>
+<li><strong>Vision tower (<code>model.visual.*</code>, <code>333</code> tensors, <code>893 MB</code>):</strong> skipped in text-only serving.</li>
+</ul>
+<h2>2. Tokenizer &amp; Control Literals</h2>
+<ul>
+<li><strong>Loader / pre-tokenizer:</strong> HF BPE (<code>armature/src/tokenizer/hf_bpe_loader.cpp</code>, <code>pretok_qwen4.cpp</code>); canonical vocab <code>248320</code> (<code>248044</code> BPE + <code>276</code> reserved/specials).</li>
+<li><strong>Key literals</strong> (resolved by literal): <code>&lt;|endoftext|&gt;</code> (<code>bos=eos=pad=248044</code>), <code>&lt;|im_start|&gt;</code>, <code>&lt;|im_end|&gt;</code>, <code>&lt;think&gt;</code>, <code>&lt;/think&gt;</code>, <code>&lt;tool_call&gt;</code>, <code>&lt;/tool_call&gt;</code>.</li>
+<li><strong>Note:</strong> <code>magneto</code> currently retains <code>models/qwen4/src/qwen4_chat.cpp</code> for <code>T=0</code> parity (<code>engine-parity.yaml</code>).</li>
+</ul>
+<h2>3. KV / State Layout (per sequence)</h2>
+<ul>
+<li><strong>GDN recurrent state (ping-pong):</strong> <code>2 × [30, 32, 128, 128]</code> FP32 (<code>2 × 60 MiB</code>).</li>
+<li><strong>GDN conv state (ping-pong):</strong> <code>2 × [30, 3, 8192]</code> BF16.</li>
+<li><strong>Full-attention KV pool:</strong> <code>[10, 2, T, 2, 256]</code> BF16 (<code>20 KiB/token</code>, demand-paged).</li>
+<li><strong>PLE short-conv state:</strong> <code>[9, 8192]</code> BF16 + <code>[2]</code> I32 n-gram context.</li>
+</ul>
+<h2>4. Quantization Tiers</h2>
+<ul>
+<li><strong>Upstream FP8 checkpoint (<code>60.16 GB</code>, <code>33</code> shards):</strong> <code>FP8 E4M3</code> <code>128×128</code> block-scaled (<code>weight_scale_inv</code> F32) on routed experts (<code>40</code> trunk + <code>mtp.layers.0</code>); <code>FP8 E4M3</code> per-tensor on PLE n-gram table; BF16 everywhere else.</li>
+<li><strong>Engine matrix (<code>engine-parity.yaml</code>):</strong></li>
+<li><code>magneto</code>: <code>FP8</code>, <code>FITQ-5.00bpw</code>, <code>FITQ-v1.0.3</code>, <code>EXL3-4.36bpw-v3</code>, <code>EXL3-INT8-4bpw</code>, <code>EXL3-INT8-3.4bpw-moe</code>, <code>EXL3-INT8-3.2bpw-moe34</code></li>
+<li><code>dynamo</code>: <code>DynamoQ</code>, <code>DynamoQ-Q4</code>, <code>DynamoQ-v2</code>, <code>FP8-Block128</code>, <code>FITQ-5.00bpw</code></li>
+<li><code>stator</code>: <code>NVFP4</code>, <code>FP8</code>, <code>BF16</code></li>
+</ul>
+<h2>5. Speculative Decoding</h2>
+<ul>
+<li><strong>Built-in MTP:</strong> <code>1</code> full-attention layer (<code>mtp.layers.0</code>), shares <code>embed_tokens</code> and <code>lm_head</code> with trunk.</li>
+<li><strong>DFlash-2:</strong> <code>5</code> layers, <code>H = 2048</code>, <code>I = 6144</code>, <code>Hq = 16</code>, <code>Hkv = 2</code>, <code>hd = 128</code>, <code>taps = [19,23,27,31,35]</code>, <code>mask_id = 248077</code>, <code>output_row_offset = 1</code>.</li>
+<li><strong>Supported modes (<code>engine-parity.yaml</code>):</strong></li>
+<li><code>magneto</code>: <code>mtp</code>, <code>dflash2-fitq-6.00bpw</code>, <code>dflash2-fitq-t6</code>, <code>dflash2-q4_0</code>, <code>dflash-tree</code></li>
+<li><code>dynamo</code>: <code>mtp</code>, <code>suffix+mtp</code>, <code>suffix+dflash2</code>, <code>nax-draft-16</code>, <code>nd16-v2-litetree</code>, <code>solospec</code></li>
+<li><code>stator</code>: <code>mtp</code>, <code>dflash2-nvfp4</code>, <code>suffix+dflash2</code>, <code>solospec</code></li>
+</ul>
+<h2>6. Verification Gates &amp; Recorded Baselines</h2>
+<ul>
+<li><strong>G1 determinism:</strong> <code>3× golden-dump</code> canonical JSON (<code>eval_ms</code> stripped) byte-identical (<code>0-bit</code>).</li>
+<li><strong>G2 KL21 (<code>nonfinite == 0</code>):</strong></li>
+<li><code>dynamo</code> <code>p6_parity_35b.sh</code> ceiling: <code>&lt;= 0.213097</code> (strict long soft gate <code>0.050</code>). Recorded: <code>FITQ-5.00bpw</code> short <code>0.110882</code> / long <code>0.029105</code>; <code>DynamoQ</code> <code>0.129653</code> / <code>0.056765</code>; <code>DynamoQ-Q4</code> <code>0.249545</code> / <code>0.101671</code>.</li>
+<li><code>stator</code> <code>v0.24.0</code> TP=2 KL21: short <code>0.202923</code> / long <code>0.110569</code> (ceilings <code>&lt;= 0.215</code> / <code>&lt;= 0.130</code>; <code>v0.25.0</code> deferred).</li>
+<li><code>magneto</code> Phase 33 FITQ v1.0.3: <code>4/4 KL21</code> PASS (<code>0/13</code> misses, <code>0</code> nonfinite).</li>
+<li><strong>G3 <code>T=0</code> parity:</strong> <code>10/10</code> exact <code>0-bit</code> across <code>--spec off</code> vs enabled drafter modes (<code>p6_parity_35b.sh</code>, <code>stator</code> <code>v0.25.0</code>, <code>magneto</code> P33 <code>8/8 TP=2</code>, <code>6/6 1×</code>).</li>
+<li><strong>GSM8K / BetterBench (<code>engine-parity.yaml</code>):</strong></li>
+<li><code>magneto</code> (P33 FITQ v1.0.3 TP=2): BB <code>312.1 tok/s</code>, GSM8K <code>0.960</code></li>
+<li><code>dynamo</code> (Phase V FITQ-5.00bpw <code>suffix+dflash2</code>): BB <code>116.0 tok/s</code>, GSM8K <code>0.920</code> (prior <code>DynamoQ</code> <code>nd16-v2</code>: BB <code>153.7</code>, GSM8K <code>1.000</code>)</li>
+<li><code>stator</code> (<code>v0.25.0</code> DFlash2 NVFP4 TP=2): BB <code>163.4 tok/s</code>, GSM8K <code>0.960</code> on <code>v0.24.0</code> (<code>v0.25.0</code> deferred)</li>
+</ul>
+</div> </div> </div> </section>  <section class="section-sm" id="lessons" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <div class="section-header" data-astro-cid-4n2iepyf> <div data-astro-cid-4n2iepyf> <span class="eyebrow" data-astro-cid-4n2iepyf>Institutional Memory</span> <h2 class="section-title" data-astro-cid-4n2iepyf>Cross-Engine Lessons &amp; Do-Not-Retry Registry</h2> <p class="section-sub" data-astro-cid-4n2iepyf>
+Measured dead ends and architectural traps captured from live profiling so peer GPU backends never repeat failed experiments.
+</p> </div> </div> <div class="grid-2" data-astro-cid-4n2iepyf> <div class="card" style="display:flex;flex-direction:column;gap:10px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-warn" data-astro-cid-4n2iepyf> Do Not Retry </span> <span class="mono" style="font-size:0.74rem;color:var(--text-2);" data-astro-cid-4n2iepyf>magneto</span> </div> <h3 style="font-size:1.05rem;line-height:1.3;" data-astro-cid-4n2iepyf>Never pass --no-head-screen to magneto-serve with FITQ+DFlash2</h3> <p style="margin:0;color:var(--text-2);font-size:0.88rem;" data-astro-cid-4n2iepyf>Passing --no-head-screen disabled BOTH FITQ Plain8 HeadScreen v2 AND DFlash2 TP=2 P2P head + paired full-proposal HipGraph; removing it jumped BetterBench to 321.9 (TP=2) / 236.8 (1x).</p> </div><div class="card" style="display:flex;flex-direction:column;gap:10px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-warn" data-astro-cid-4n2iepyf> Do Not Retry </span> <span class="mono" style="font-size:0.74rem;color:var(--text-2);" data-astro-cid-4n2iepyf>magneto</span> </div> <h3 style="font-size:1.05rem;line-height:1.3;" data-astro-cid-4n2iepyf>magneto Phase 33 pruned regressions (2-bit WMMA HS, MOE_W13_DEC, MHC_DOWN_WMMA, MHC_UP_OPT)</h3> <p style="margin:0;color:var(--text-2);font-size:0.88rem;" data-astro-cid-4n2iepyf>4 P33 knobs regressed vs baseline and were reverted to opt-in default 0; keep only MAGNETO_FITQ_MOE_COMB_P33=1 (2.16x faster scatter-combine).</p> </div><div class="card" style="display:flex;flex-direction:column;gap:10px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-warn" data-astro-cid-4n2iepyf> Do Not Retry </span> <span class="mono" style="font-size:0.74rem;color:var(--text-2);" data-astro-cid-4n2iepyf>dynamo</span> </div> <h3 style="font-size:1.05rem;line-height:1.3;" data-astro-cid-4n2iepyf>dynamo Phase V FITQ P6V losers (K-split R=1, fused dn+cb, A8 NAX/MoE)</h3> <p style="margin:0;color:var(--text-2);font-size:0.88rem;" data-astro-cid-4n2iepyf>R=1 2-way K-split broke 0-bit parity; single-dispatch dn+cb was 19-25% slower; BM128xBN128 was 1.20-1.30x slower; A8 MoE/dense had high rel_l2 (6.3e-3..1.35e-2).</p> </div><div class="card" style="display:flex;flex-direction:column;gap:10px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-warn" data-astro-cid-4n2iepyf> Do Not Retry </span> <span class="mono" style="font-size:0.74rem;color:var(--text-2);" data-astro-cid-4n2iepyf>stator · magneto · dynamo</span> </div> <h3 style="font-size:1.05rem;line-height:1.3;" data-astro-cid-4n2iepyf>S=256 SVD drafter lm_head screen destroys Muse-Glimmer acceptance</h3> <p style="margin:0;color:var(--text-2);font-size:0.88rem;" data-astro-cid-4n2iepyf>Muse-Glimmer-1.5 lm_head is full-rank: S=256 SVD screen ran 2.53x faster (1.01 vs 2.57ms) but collapsed acceptance 4.92 -&gt; 1.97 tok/step (70.95 -&gt; 30.45 tok/s).</p> </div><div class="card" style="display:flex;flex-direction:column;gap:10px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-warn" data-astro-cid-4n2iepyf> Do Not Retry </span> <span class="mono" style="font-size:0.74rem;color:var(--text-2);" data-astro-cid-4n2iepyf>stator · magneto · dynamo</span> </div> <h3 style="font-size:1.05rem;line-height:1.3;" data-astro-cid-4n2iepyf>flat32 comb beats best-first smart_tree on parallel-block DFlash-2</h3> <p style="margin:0;color:var(--text-2);font-size:0.88rem;" data-astro-cid-4n2iepyf>On DFlash-2 parallel-block drafters, flat32 (#1+#2 comb, tree_nodes=31) beat chain-preserving smart_tree by +4.95 tok/s (4.81 vs 4.54 tok/step); tree_nodes=45..64 hit the GB10 W4A16 compute wall.</p> </div><div class="card" style="display:flex;flex-direction:column;gap:10px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-warn" data-astro-cid-4n2iepyf> Do Not Retry </span> <span class="mono" style="font-size:0.74rem;color:var(--text-2);" data-astro-cid-4n2iepyf>stator</span> </div> <h3 style="font-size:1.05rem;line-height:1.3;" data-astro-cid-4n2iepyf>kM32 q-streamed MIN_BLOCKS=2 spills local stack and regresses R=32</h3> <p style="margin:0;color:var(--text-2);font-size:0.88rem;" data-astro-cid-4n2iepyf>Caused STACK:8 spills on 3 kM32 kernels and regressed mlp_down (0.215 -&gt; 0.2816ms) and lm_head (2.45 -&gt; 2.48ms). Reverted in c7571c4.</p> </div><div class="card" style="display:flex;flex-direction:column;gap:10px;" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" data-astro-cid-4n2iepyf> <span class="pill pill-warn" data-astro-cid-4n2iepyf> Do Not Retry </span> <span class="mono" style="font-size:0.74rem;color:var(--text-2);" data-astro-cid-4n2iepyf>dynamo</span> </div> <h3 style="font-size:1.05rem;line-height:1.3;" data-astro-cid-4n2iepyf>Expert-dedup MoE verify loses on Apple Silicon SLC</h3> <p style="margin:0;color:var(--text-2);font-size:0.88rem;" data-astro-cid-4n2iepyf>M5 Max SLC already serves duplicate expert weights at ~538-544 GB/s; expert dedup measured 0.95-0.97x (gu i8) and 0.44-0.79x (dc). Reverted cleanly.</p> </div> </div> </div> </section>  <section class="section" data-astro-cid-4n2iepyf> <div class="container" data-astro-cid-4n2iepyf> <div class="card" data-astro-cid-4n2iepyf> <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;" data-astro-cid-4n2iepyf> <span class="eyebrow" data-astro-cid-4n2iepyf>api-contract.md</span> <a class="mono" style="font-size:0.78rem;color:var(--spec);" href="https://github.com/jkuepker/engine-spec/blob/main/api-contract.md" target="_blank" rel="noopener noreferrer" data-astro-cid-4n2iepyf>
+View raw Markdown on GitHub ↗
+</a> </div> <div class="prose" data-astro-cid-4n2iepyf><h1>Cross-Engine API &amp; CLI Contract</h1>
+<p>Every production serving binary (<code>magneto-serve</code>, <code>dynamo-serve</code>, <code>stator-serve</code>) must conform to the shared HTTP and CLI contract below so <code>lemonADE</code>, <code>localeval</code>, BetterBench, and clients can switch platforms transparently.</p>
+<h2>HTTP Endpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Kind</th>
+<th>Required Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/v1/models</code></td>
+<td><code>http</code></td>
+<td>Returns OpenAI-compatible model list JSON including <code>id</code> and <code>max_model_len</code> (alias <code>/models</code> allowed).</td>
+</tr>
+<tr>
+<td><code>/v1/chat/completions</code></td>
+<td><code>http</code></td>
+<td>Supports streaming SSE and non-streaming OpenAI chat completions, <code>tool_calls</code>, <code>temperature=0</code> greedy decoding, and <code>prompt_logprobs</code> for KL21 gates (alias <code>/chat/completions</code> allowed).</td>
+</tr>
+<tr>
+<td><code>/slots</code></td>
+<td><code>http</code></td>
+<td>Returns active slot allocation, capacity, and KV/context usage summary JSON.</td>
+</tr>
+<tr>
+<td><code>/server_info</code></td>
+<td><code>http</code></td>
+<td>Returns runtime metadata JSON including engine version, active model, <code>tp_size</code> (must match live tensor-parallel degree, e.g., <code>2</code> for <code>TP=2</code>), spec mode, and max context (alias <code>/get_server_info</code> allowed).</td>
+</tr>
+<tr>
+<td><code>/metrics</code></td>
+<td><code>http</code></td>
+<td>Prometheus text exposition. <strong>Invariant:</strong> omit <code>vllm:spec_decode_*</code> series completely when <code>--spec off</code>; expose drafted/accepted counters when speculative decoding is enabled.</td>
+</tr>
+</tbody></table>
+<h2>CLI Flags</h2>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Kind</th>
+<th>Required Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--spec</code></td>
+<td><code>cli</code></td>
+<td>Selects speculative decoding mode (<code>off</code>, <code>mtp</code>, <code>dflash</code>, <code>suffix+mtp</code>, <code>suffix+dflash2</code>, <code>nax-draft-16</code>, <code>dflash-tree</code>, <code>solospec</code> as supported per engine). Must preserve <code>T=0</code> output parity vs <code>--spec off</code>.</td>
+</tr>
+<tr>
+<td><code>--strict-rows-exact</code></td>
+<td><code>cli</code></td>
+<td>Enforces deterministic <code>1-row == R-row</code> exact attention/GEMV execution paths, disabling fast non-associative batched/A8/MXF4 shortcuts so <code>spec=off == spec=on</code> is bitwise exact at <code>T=0</code>.</td>
+</tr>
+</tbody></table>
+<h2>Verification Gates (Per Engine Release)</h2>
+<ol>
+<li>Zero compiler warnings (<code>-Wall -Wextra -Werror</code> / <code>-DDYNAMO_WERROR=ON</code> / <code>-DSTATOR_WERROR=ON</code>).</li>
+<li>Zero register/stack spills on compute kernels (<code>PRIV=0, VSP=0, SSP=0</code> on ROCm; <code>STACK:0 LOCAL:0</code> on CUDA; prefix check on Metal).</li>
+<li>Full <code>ctest</code> suite passing.</li>
+<li><code>T=0</code> parity pass (<code>--spec off == --spec &lt;mode&gt;</code> under <code>--strict-rows-exact</code> across HTTP <code>/v1/chat/completions</code>).</li>
+<li>Quality gate: <code>KL21</code> nonfinite count <code>0</code> and <code>GSM8K-25</code> (or <code>GSM8K-50</code>) regression-free.</li>
+<li>Cooled standalone BetterBench &amp; <code>localeval speed</code> numbers recorded with verification run ID in <code>engine-parity.yaml</code>.</li>
+</ol>
+</div> </div> </div> </section>  </main> <footer class="site-footer" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <div class="container footer-grid" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <div data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <div class="brand" style="margin-bottom:8px;; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4> <span class="brand-mark" aria-hidden="true" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <svg width="16" height="16" viewBox="0 0 64 64" fill="none" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <circle cx="32" cy="32" r="11" stroke="#60a5fa" stroke-width="5" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></circle> <circle cx="32" cy="32" r="4" fill="#f8fafc" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"></circle> </svg> </span> <span data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Armature Native Inference Stack</span> </div> <p style="margin:0;color:var(--text-2);font-size:0.86rem;max-width:460px;; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4>
+One pure-C++20 CPU serving runtime powering native CUDA, Metal 4, and ROCm/HIP GPU engines—verified under one open cross-engine parity specification.
+</p> </div> <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4> <div class="footer-links" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;"> <a href="/engine-spec/armature/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Armature</a> <a href="/engine-spec/stator/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Stator</a> <a href="/engine-spec/dynamo/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Dynamo</a> <a href="/engine-spec/magneto/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Magneto</a> <a href="/engine-spec/spec/" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">Parity &amp; Spec</a> </div> <div class="footer-links" style="font-family:var(--font-mono);font-size:0.78rem;; --pageAccent: #fbbf24;" data-astro-cid-sckkx6r4> <a href="https://github.com/jkuepker/armature" target="_blank" rel="noopener noreferrer" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">jkuepker/armature</a> <a href="https://github.com/jkuepker/stator" target="_blank" rel="noopener noreferrer" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">jkuepker/stator</a> <a href="https://github.com/jkuepker/dynamo" target="_blank" rel="noopener noreferrer" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">jkuepker/dynamo</a> <a href="https://github.com/jkuepker/magneto" target="_blank" rel="noopener noreferrer" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">jkuepker/magneto</a> <a href="https://github.com/jkuepker/engine-spec" target="_blank" rel="noopener noreferrer" data-astro-cid-sckkx6r4 style="--pageAccent: #fbbf24;">jkuepker/engine-spec</a> </div> </div> </div> </footer> <script>
+      document.addEventListener('click', async (event) => {
+        const btn = event.target.closest('[data-copy-target]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-copy-target');
+        const el = document.getElementById(id);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent || '');
+          const orig = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        } catch {
+          btn.textContent = 'Select';
+        }
+      });
+    </script> </body> </html>  <script>
+  (() => {
+    const tabRoot = document.getElementById('contract-tabs');
+    const panels = document.querySelectorAll('.contract-panel');
+    if (!tabRoot) return;
+    tabRoot.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      const slug = btn.dataset.tab;
+      tabRoot.querySelectorAll('.contract-tab').forEach((t) => {
+        const active = t === btn;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        p.style.display = p.dataset.panel === slug ? '' : 'none';
+      });
+    });
+  })();
+</script>
