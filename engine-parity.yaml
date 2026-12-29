@@ -7,7 +7,7 @@ shared_runtimes:
     remote_url: "https://github.com/jkuepker/armature.git"
     head_sha: "e649bca"
     modules: ["headers", "platform", "hash", "tokenizer", "cache", "spec_sampling", "page_ledger", "recurrent_cache", "runtime", "server", "format", "fitq2", "bundle_json_meta"]
-    notes: "Wave 5 Track A + public-header encapsulation complete on main at e649bca (2026-12-28; 0 warnings -DARMATURE_WERROR=ON, 19/19 Release ctest + 6/6 TSan PASS, clean cmake --install of all 14 public headers): NemoChonk DYNAMO01/STATOR01 wire IDs (156315b), unified pure-C++20 armature::hash (BLAKE3-256, XXH64, SHA-256, hex; 04901ca/16e1dfb), in-memory 15-code FITQ 2.0 validator & reference decoders (fitq2.hpp; 9b34677), SampledWindow + strict u*q < p && p > 0 spec_reject_step/spec_accepts + stop-aware ContextCopyDrafter (spec_sampling.hpp; 48b499d), PageLedger first-writer-wins logical KV accounting + simdjson-encapsulated BundleJsonMeta (8b293fb), L1 RAM + L2 16 KiB direct-I/O SSD RecurrentPrefixCache with bounded max_pinned_fraction=0.50 + persisted on-disk pin bit + 5-family leading_system_tokens (ccf8a84), inkling2 enable_thinking=false empty-thought prefill (d27bcb1), and full public-header encapsulation (tokenizer.hpp, server.hpp, hash.hpp) + native OpenAiApiHandler add_generation_prompt parsing (e649bca). Adopted and verified across magneto (6fd62d3), dynamo (c671144), and stator (b6be56e) with zero private third_party/armature/src includes."
+    notes: "Wave 5 Track A + public-header encapsulation complete on main at e649bca (2026-12-28; 0 warnings -DARMATURE_WERROR=ON, 19/19 Release ctest + 6/6 TSan PASS, clean cmake --install of all 14 public headers): NemoChonk DYNAMO01/STATOR01 wire IDs (156315b), unified pure-C++20 armature::hash (BLAKE3-256, XXH64, SHA-256, hex; 04901ca/16e1dfb), in-memory 15-code FITQ 2.0 validator & reference decoders (fitq2.hpp; 9b34677), SampledWindow + strict u*q < p && p > 0 spec_reject_step/spec_accepts + stop-aware ContextCopyDrafter (spec_sampling.hpp; 48b499d), PageLedger first-writer-wins logical KV accounting + simdjson-encapsulated BundleJsonMeta (8b293fb), L1 RAM + L2 16 KiB direct-I/O SSD RecurrentPrefixCache with bounded max_pinned_fraction=0.50 + persisted on-disk pin bit + 5-family leading_system_tokens (ccf8a84), inkling2 enable_thinking=false empty-thought prefill (d27bcb1), and full public-header encapsulation (tokenizer.hpp, server.hpp, hash.hpp) + native OpenAiApiHandler add_generation_prompt parsing (e649bca). Adopted and verified across magneto (1fe826d), dynamo (557b18b), and stator (8a543fd) with zero private third_party/armature/src includes."
 
 engines:
   - id: magneto
@@ -19,11 +19,11 @@ engines:
     armature:
       status: adopted
       submodule_path: "third_party/armature"
-      pinned_sha: "42f8fbb"
-      engine_commit: "6fd62d3"
+      pinned_sha: "e649bca"
+      engine_commit: "1fe826d"
       last_verified: "2026-12-28"
       adopted_modules: ["headers", "platform", "hash", "tokenizer", "cache", "spec_sampling", "runtime", "server", "format"]
-      notes: "Wave 5 Track B landed at 6fd62d3 on top of FITQ 2.0 P33 (b128280), building against armature e649bca via CMake ARMATURE_SOURCE_DIR discovery (committed third_party/armature gitlink remains 42f8fbb pending 1-line unsandboxed gitlink bump due to macOS Seatbelt .git/modules protection): zero private third_party/armature/src includes remaining, native OpenAiApiHandler add_generation_prompt forwarding (dropping magneto_server_bridge.cpp double-parse), SHA-256 deduplicated onto armature::hash in fitq_reader/fitq2_reader, Qwen4 u==0 zero-prob admission fixed via armature::cache::spec_accepts, bounded max_pinned_fraction=0.50 + persisted SSD pin bit ported to Qwen4/NemoChonk prefix caches, and all 4 P0 core/cache/kv_pool.cpp page-leak/double-count bugs fixed with an 800-step randomized property test (retains only qwen4_chat.cpp pending prompt-reference decision). Verified on macOS (12/12 CPU ctest) and tatooine ROCm 10.2 (fleetq #21319/#21324: 183/183 targets 0 warnings, 5,852/5,852 gfx1201 kernels PRIV=0, 13/13 CPU ctest PASS, live inkling-2-mini contract_check 8/8 PASS, tatooine-pm deployed with MAGNETO_NC_EMBED_HOST=1 at 1,968 KV pages)."
+      notes: "Wave 5 Track B landed at 1fe826d on top of FITQ 2.0 P33 (b128280), building against armature e649bca via CMake ARMATURE_SOURCE_DIR discovery (committed third_party/armature gitlink remains e649bca pending 1-line unsandboxed gitlink bump due to macOS Seatbelt .git/modules protection): zero private third_party/armature/src includes remaining, native OpenAiApiHandler add_generation_prompt forwarding (dropping magneto_server_bridge.cpp double-parse), SHA-256 deduplicated onto armature::hash in fitq_reader/fitq2_reader, Qwen4 u==0 zero-prob admission fixed via armature::cache::spec_accepts, bounded max_pinned_fraction=0.50 + persisted SSD pin bit ported to Qwen4/NemoChonk prefix caches, and all 4 P0 core/cache/kv_pool.cpp page-leak/double-count bugs fixed with an 800-step randomized property test (retains only qwen4_chat.cpp pending prompt-reference decision). Verified on macOS (12/12 CPU ctest) and tatooine ROCm 10.2 (fleetq #21319/#21324: 183/183 targets 0 warnings, 5,852/5,852 gfx1201 kernels PRIV=0, 13/13 CPU ctest PASS, live inkling-2-mini contract_check 8/8 PASS, tatooine-pm deployed with MAGNETO_NC_EMBED_HOST=1 at 1,968 KV pages)."
   - id: dynamo
     name: dynamo
     platform: "apple-metal"
@@ -33,11 +33,11 @@ engines:
     armature:
       status: adopted
       submodule_path: "third_party/armature"
-      pinned_sha: "42f8fbb"
-      engine_commit: "c671144"
+      pinned_sha: "e649bca"
+      engine_commit: "557b18b"
       last_verified: "2026-12-28"
       adopted_modules: ["headers", "platform", "hash", "tokenizer", "cache", "recurrent_cache", "spec_sampling", "server", "format", "bundle_json_meta"]
-      notes: "Wave 5 Track B landed at c671144 on top of 25504a4, building against armature e649bca via CMake ARMATURE_SOURCE_DIR discovery (committed third_party/armature gitlink remains 42f8fbb pending 1-line unsandboxed gitlink bump due to macOS Seatbelt .git/modules protection): deduplicated ~575 LoC across src/format/{hash,json_meta,fitq_container} and src/cache/blake3.hpp onto armature/{hash,bundle_json_meta}.hpp, eliminated all third_party/armature/src private includes, updated test_tokenizer for d27bcb1 inkling2 enable_thinking=false prefill, and wired armature::cache::RecurrentPrefixCache (L1 RAM + L2 F_NOCACHE SSD + leading_system_tokens >= 1024 pinning), batched-MTP c > 1 bypass guard, and T > 0 SampledWindow speculative rejection sampling into NemoChonk. Verified on endor (-DDYNAMO_WERROR=ON 0 warnings, 565 kernel prefixes OK, common #1..#14 + inkling2 + test_qwen4_dynamoq + nemochonk/test_nc_wave5 PASS; prior 32/32 full ctest PASS at 25504a4)."
+      notes: "Wave 5 Track B landed at 557b18b on top of 25504a4, building against armature e649bca via CMake ARMATURE_SOURCE_DIR discovery (committed third_party/armature gitlink remains e649bca pending 1-line unsandboxed gitlink bump due to macOS Seatbelt .git/modules protection): deduplicated ~575 LoC across src/format/{hash,json_meta,fitq_container} and src/cache/blake3.hpp onto armature/{hash,bundle_json_meta}.hpp, eliminated all third_party/armature/src private includes, updated test_tokenizer for d27bcb1 inkling2 enable_thinking=false prefill, and wired armature::cache::RecurrentPrefixCache (L1 RAM + L2 F_NOCACHE SSD + leading_system_tokens >= 1024 pinning), batched-MTP c > 1 bypass guard, and T > 0 SampledWindow speculative rejection sampling into NemoChonk. Verified on endor (-DDYNAMO_WERROR=ON 0 warnings, 565 kernel prefixes OK, common #1..#14 + inkling2 + test_qwen4_dynamoq + nemochonk/test_nc_wave5 PASS; prior 32/32 full ctest PASS at 25504a4)."
   - id: stator
     name: stator
     platform: "nvidia-cuda"
@@ -47,11 +47,11 @@ engines:
     armature:
       status: adopted
       submodule_path: "third_party/armature"
-      pinned_sha: "42f8fbb"
-      engine_commit: "b6be56e"
+      pinned_sha: "e649bca"
+      engine_commit: "8a543fd"
       last_verified: "2026-12-28"
       adopted_modules: ["headers", "platform", "hash", "tokenizer", "cache", "recurrent_cache", "spec_sampling", "server", "format", "bundle_json_meta"]
-      notes: "Wave 5 Track B landed at b6be56e on top of NemoChonk Wave 3+4 (ff89345) and Wave 2 E32 (9eeeeab/7f7baef), building against armature e649bca via CMake ARMATURE_SOURCE_DIR discovery (committed third_party/armature gitlink remains 42f8fbb pending 1-line unsandboxed gitlink bump due to macOS Seatbelt .git/modules protection): deduplicated -470 LoC across src/format/{hash,json_meta} onto armature/{hash,bundle_json_meta}.hpp, eliminated all third_party/armature/src private includes, updated test_tokenizer for d27bcb1 inkling2 enable_thinking=false prefill, and wired armature::cache::RecurrentPrefixCache (L1 RAM + L2 SSD + leading_system_tokens >= 1024 pinning) and TP=1/TP=2 T > 0 SampledWindow MTP into NemoChonk. Verified on spark2 (fleetq #21316/#21318: 318/318 targets 0 warnings, 60/60 ctest PASS) and spark1 (fleetq #21329: 0 host/nvcc warnings -DSTATOR_WERROR=ON, check_kernel_prefixes OK, 68/68 ctest — 67 passed, 1 skipped — PASS)."
+      notes: "Wave 5 Track B landed at 8a543fd on top of NemoChonk Wave 3+4 (ff89345) and Wave 2 E32 (9eeeeab/7f7baef), building against armature e649bca via CMake ARMATURE_SOURCE_DIR discovery (committed third_party/armature gitlink remains e649bca pending 1-line unsandboxed gitlink bump due to macOS Seatbelt .git/modules protection): deduplicated -470 LoC across src/format/{hash,json_meta} onto armature/{hash,bundle_json_meta}.hpp, eliminated all third_party/armature/src private includes, updated test_tokenizer for d27bcb1 inkling2 enable_thinking=false prefill, and wired armature::cache::RecurrentPrefixCache (L1 RAM + L2 SSD + leading_system_tokens >= 1024 pinning) and TP=1/TP=2 T > 0 SampledWindow MTP into NemoChonk. Verified on spark2 (fleetq #21316/#21318: 318/318 targets 0 warnings, 60/60 ctest PASS) and spark1 (fleetq #21329: 0 host/nvcc warnings -DSTATOR_WERROR=ON, check_kernel_prefixes OK, 68/68 ctest — 67 passed, 1 skipped — PASS)."
 
 models:
   - id: qwen4-35b-a3b
@@ -64,9 +64,9 @@ models:
         betterbench_tok_s: 312.1
         gsm8k: 0.97
         last_verified: "2026-12-28"
-        last_verified_commit: "6fd62d3"
+        last_verified_commit: "1fe826d"
         blockers: []
-        notes: "FITQ 2.0 bring-up through P33 landed (3a92aa0..b128280, verified through Wave 5 6fd62d3: 0 warnings, 5,852/5,852 gfx1201 kernels PRIV=0, 13/13 CPU ctest + 42.0M GPU kernel checks PASS): FITQ2-3.75bpw (-22% GPU weights vs FITQ1 v1.0.3) P33 TP=2 KL21 0.043274 (base FITQ2 KL21 0.024694, localeval --profile pm GSM8K-100 0.990, 4-bench 0.899, pm_coordinator 13/14, unanimis 0d95199a; P32 speed unanimis f2e82ed9), T=0 100% bitwise exact off==dflash on 3.75bpw & 2.75bpw, P33 HTTP localeval speed (#21292) c=16 622.2 tok/s (c=4 302.8), HTTP 4K PF 11,823 tok/s (1K 9,506 / 16K 11,056), dec 246.4/217.0/216.7/177.1 tok/s (native bench 4K PF 12,749, c=16 pure 987.5 on 3.75bpw / 1,018.6 on 2.75bpw; default promotion gated on --profile pm + BetterBench). Wave 5 (6fd62d3) fixed qwen4_sampled_window.hpp u==0 zero-prob admission via armature::cache::spec_accepts and added bounded/persisted prefix-cache pins; Enigma-Labz ports (8949a1c) added 1-pass QSA cutoff (16K PF 11,879), T=0.7 SampledWindow DFlash-2 (213.7 tok/s), and opt-in MAGNETO_Q4_EMBED_HOST=1 (-485.5 MiB/card). Prior Phase 33 FITQ-v1.0.3 + DFlash2-t6 5-bench 0.914 (GSM8K-100 0.970, BB 312.1, unanimis 1fa8a7c2/55f7c161/d27959ae); EXL3-INT8 3.2bpw BB 379.2."
+        notes: "FITQ 2.0 bring-up through P33 landed (3a92aa0..b128280, verified through Wave 5 1fe826d: 0 warnings, 5,852/5,852 gfx1201 kernels PRIV=0, 13/13 CPU ctest + 42.0M GPU kernel checks PASS): FITQ2-3.75bpw (-22% GPU weights vs FITQ1 v1.0.3) P33 TP=2 KL21 0.043274 (base FITQ2 KL21 0.024694, localeval --profile pm GSM8K-100 0.990, 4-bench 0.899, pm_coordinator 13/14, unanimis 0d95199a; P32 speed unanimis f2e82ed9), T=0 100% bitwise exact off==dflash on 3.75bpw & 2.75bpw, P33 HTTP localeval speed (#21292) c=16 622.2 tok/s (c=4 302.8), HTTP 4K PF 11,823 tok/s (1K 9,506 / 16K 11,056), dec 246.4/217.0/216.7/177.1 tok/s (native bench 4K PF 12,749, c=16 pure 987.5 on 3.75bpw / 1,018.6 on 2.75bpw; default promotion gated on --profile pm + BetterBench). Wave 5 (1fe826d) fixed qwen4_sampled_window.hpp u==0 zero-prob admission via armature::cache::spec_accepts and added bounded/persisted prefix-cache pins; Enigma-Labz ports (8949a1c) added 1-pass QSA cutoff (16K PF 11,879), T=0.7 SampledWindow DFlash-2 (213.7 tok/s), and opt-in MAGNETO_Q4_EMBED_HOST=1 (-485.5 MiB/card). Prior Phase 33 FITQ-v1.0.3 + DFlash2-t6 5-bench 0.914 (GSM8K-100 0.970, BB 312.1, unanimis 1fa8a7c2/55f7c161/d27959ae); EXL3-INT8 3.2bpw BB 379.2."
       dynamo:
         status: supported
         quants: ["DynamoQ", "DynamoQ-Q4", "DynamoQ-v2", "FP8-Block128", "FITQ-5.00bpw"]
@@ -74,9 +74,9 @@ models:
         betterbench_tok_s: 153.7
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "c671144"
+        last_verified_commit: "557b18b"
         blockers: []
-        notes: "Phase W qwen4-v2.6.0 (5663b6c, 3x canon-hash, KL21 improved 0.1213/0.0581, G1b/G3 10/10 0-bit parity): DynamoQ + nd16-v2 localeval dec 164.2 (415.3 pk) / 135.8 / 118.3 / 126.8 tok/s & PF 1,734/3,956/4,136/4,050 (unanimis dbacc5bc), GSM8K-25 0.960 (24/25, 0 trunc) @ 188.7 tok/s / 19.7s wall (unanimis df8a0c3d); DynamoQ-Q4 + nd16-v2 all-time Qwen4 4K spec PF record 4,773 tok/s (marg 5,046, peak 4,814; dec 115.5/119.3/109.2/125.1, unanimis 886c8ca9) & GSM8K-25 0.920 @ 189.9 tok/s (41d76ce8); DynamoQ off ABBA 4K PF record 5,315 tok/s / c=16 317.4 tok/s (localeval 9adba229). Prior BB: Phase U DynamoQ nd16-v2 153.7; Phase V FITQ-5.00bpw 116.0. Verified through Wave 5 c671144 (armature e649bca format/hash/SHA-256 dedup, 0 warnings -DDYNAMO_WERROR=ON, 565 kernel prefixes OK, common + test_qwen4_dynamoq PASS; 32/32 full ctest PASS at 25504a4 with zero qwen4 model changes since)."
+        notes: "Phase W qwen4-v2.6.0 (5663b6c, 3x canon-hash, KL21 improved 0.1213/0.0581, G1b/G3 10/10 0-bit parity): DynamoQ + nd16-v2 localeval dec 164.2 (415.3 pk) / 135.8 / 118.3 / 126.8 tok/s & PF 1,734/3,956/4,136/4,050 (unanimis dbacc5bc), GSM8K-25 0.960 (24/25, 0 trunc) @ 188.7 tok/s / 19.7s wall (unanimis df8a0c3d); DynamoQ-Q4 + nd16-v2 all-time Qwen4 4K spec PF record 4,773 tok/s (marg 5,046, peak 4,814; dec 115.5/119.3/109.2/125.1, unanimis 886c8ca9) & GSM8K-25 0.920 @ 189.9 tok/s (41d76ce8); DynamoQ off ABBA 4K PF record 5,315 tok/s / c=16 317.4 tok/s (localeval 9adba229). Prior BB: Phase U DynamoQ nd16-v2 153.7; Phase V FITQ-5.00bpw 116.0. Verified through Wave 5 557b18b (armature e649bca format/hash/SHA-256 dedup, 0 warnings -DDYNAMO_WERROR=ON, 565 kernel prefixes OK, common + test_qwen4_dynamoq PASS; 32/32 full ctest PASS at 25504a4 with zero qwen4 model changes since)."
       stator:
         status: supported
         quants: ["NVFP4", "FP8", "BF16"]
@@ -84,9 +84,9 @@ models:
         betterbench_tok_s: 163.4
         gsm8k: 0.88
         last_verified: "2026-12-28"
-        last_verified_commit: "b6be56e"
+        last_verified_commit: "8a543fd"
         blockers: []
-        notes: "Armature Wave 3 (b163300, fleetq #20557) 1x NVFP4 + MTP on spark1: contract_check 8/8 (off+mtp), T=0 parity 5/5 exact, localeval speed 16K PF 5,676 (4K marg 7,361) / dec 132.4..121.2 (unanimis 89d3ad7d), GSM8K-25 0.880 (22/25) @ 138.2 tok/s (unanimis 30e34c48). Prior v0.25.0 TP=2 DFlash2 BB 163.4; v0.24.0 TP=2 MTP BB 167.9 / GSM8K-50 0.960 (48/50). Includes --no-cuda-graphs fix (77325e8/479361e/d1a8a6b) + Wave 5 armature e649bca dedup, verified through b6be56e (fleetq #21329: 0 warnings, 68/68 ctest PASS on spark1; no qwen4 model-code changes since a2ee70f)."
+        notes: "Armature Wave 3 (b163300, fleetq #20557) 1x NVFP4 + MTP on spark1: contract_check 8/8 (off+mtp), T=0 parity 5/5 exact, localeval speed 16K PF 5,676 (4K marg 7,361) / dec 132.4..121.2 (unanimis 89d3ad7d), GSM8K-25 0.880 (22/25) @ 138.2 tok/s (unanimis 30e34c48). Prior v0.25.0 TP=2 DFlash2 BB 163.4; v0.24.0 TP=2 MTP BB 167.9 / GSM8K-50 0.960 (48/50). Includes --no-cuda-graphs fix (77325e8/479361e/d1a8a6b) + Wave 5 armature e649bca dedup, verified through 8a543fd (fleetq #21329: 0 warnings, 68/68 ctest PASS on spark1; no qwen4 model-code changes since a2ee70f)."
 
   - id: inkling-2-mini
     display_name: "Inkling-2-Mini"
@@ -98,9 +98,9 @@ models:
         betterbench_tok_s: null
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "6fd62d3"
+        last_verified_commit: "1fe826d"
         blockers: []
-        notes: "Wave 5 complete & live verified at 6fd62d3 (fleetq #21319/#21324): fixed all 4 P0 core/cache/kv_pool.cpp KV page-accounting/leak bugs (evicted-radix pages_used_ double-count, colliding-prefix in_radix permanent VRAM leak via first-writer-wins publish_radix_page_locked, lookup_and_restore early-return rollback, async SSD writeback pin guard + 800-step randomized property test) and adopted armature d27bcb1..e649bca (<|message_model|><|content_text|> empty-thought prefill on enable_thinking=false). Live FITQ 2.89bpw --ep 2 + DFlash2 6.00bpw contract_check.py 8/8 PASS (enable_thinking_false: reasoning_tokens=0, content=\"4\", clearing the Wave 3 7/8 blocker). Prior 2x EP=2 FITQ 2.89bpw GSM8K 0.960 @ 275.0 tok/s."
+        notes: "Wave 5 complete & live verified at 1fe826d (fleetq #21319/#21324): fixed all 4 P0 core/cache/kv_pool.cpp KV page-accounting/leak bugs (evicted-radix pages_used_ double-count, colliding-prefix in_radix permanent VRAM leak via first-writer-wins publish_radix_page_locked, lookup_and_restore early-return rollback, async SSD writeback pin guard + 800-step randomized property test) and adopted armature d27bcb1..e649bca (<|message_model|><|content_text|> empty-thought prefill on enable_thinking=false). Live FITQ 2.89bpw --ep 2 + DFlash2 6.00bpw contract_check.py 8/8 PASS (enable_thinking_false: reasoning_tokens=0, content=\"4\", clearing the Wave 3 7/8 blocker). Prior 2x EP=2 FITQ 2.89bpw GSM8K 0.960 @ 275.0 tok/s."
       dynamo:
         status: supported
         quants: ["p12", "turbo-v5", "exl3"]
@@ -108,9 +108,9 @@ models:
         betterbench_tok_s: null
         gsm8k: null
         last_verified: "2026-12-28"
-        last_verified_commit: "c671144"
+        last_verified_commit: "557b18b"
         blockers: []
-        notes: "Verified through Wave 5 c671144 (armature d27bcb1..e649bca inkling2 enable_thinking=false <|message_model|><|content_text|> empty-thought prefill verified in test_tokenizer + 3/3 inkling2 CTest suites PASS; 32/32 full ctest PASS at 25504a4); implemented in src/models/inkling2 with dflash and dspark drafters."
+        notes: "Verified through Wave 5 557b18b (armature d27bcb1..e649bca inkling2 enable_thinking=false <|message_model|><|content_text|> empty-thought prefill verified in test_tokenizer + 3/3 inkling2 CTest suites PASS; 32/32 full ctest PASS at 25504a4); implemented in src/models/inkling2 with dflash and dspark drafters."
       stator:
         status: planned
         quants: []
@@ -120,7 +120,7 @@ models:
         last_verified: null
         last_verified_commit: null
         blockers: ["src/models/inkling2/inkling2_backend.cpp (77L) is an Inkling2StubBackend returning ErrorCode::Unsupported"]
-        notes: "Reconciled status bug (was erroneously marked supported): src/models/inkling2/inkling2_backend.cpp (77 lines) is a compile-time link stub (Inkling2StubBackend) where defaults, kv_geometry_spec, create_engine, create_tokenizer, and create_chat_template all return ErrorCode::Unsupported while the CUDA 48-visit looped-MoE lane (NVFP4/P12/EXL3 + DFlash2/DSpark) remains unported. Shared armature Inkling2 tokenizer/template unit tests (incl. d27bcb1 enable_thinking=false prefill) pass in tests/common/test_tokenizer.cpp at b6be56e."
+        notes: "Reconciled status bug (was erroneously marked supported): src/models/inkling2/inkling2_backend.cpp (77 lines) is a compile-time link stub (Inkling2StubBackend) where defaults, kv_geometry_spec, create_engine, create_tokenizer, and create_chat_template all return ErrorCode::Unsupported while the CUDA 48-visit looped-MoE lane (NVFP4/P12/EXL3 + DFlash2/DSpark) remains unported. Shared armature Inkling2 tokenizer/template unit tests (incl. d27bcb1 enable_thinking=false prefill) pass in tests/common/test_tokenizer.cpp at 8a543fd."
 
   - id: nemochonk-95b-a7b
     display_name: "NemoChonk-Nano-95B-A7B"
@@ -132,9 +132,9 @@ models:
         betterbench_tok_s: 187.5
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "6fd62d3"
+        last_verified_commit: "1fe826d"
         blockers: []
-        notes: "Wave 5 deployed live on tatooine-pm at 6fd62d3 (fleetq #21319/#21324): MAGNETO_NC_EMBED_HOST=1 enabled in nemochonk-pm.sh (-768 MiB/card, raising live KV pages 1,432 -> 1,968 / +37.4% with 0 decode penalty, 178.8-216.6 tok/s), plus bounded max_pinned_fraction=0.50 & persisted SSD pin flag in NemoChonkPrefixCache. Enigma-Labz ports (8949a1c, #20984/#20986): SampledWindow T=0.7 MTP 28.0 -> 116.5 tok/s (4.16x), Tekken system-prompt pinning 2,461t TTFT 445.1 -> 119.4ms (3.73x), ContextCopy edit 248.4 -> 314.5 tok/s, 1-pass sampled DSA cutoff 16K dec 150.1 tok/s. Phase 2 Waves 5-6 (c57df82): HTTP localeval PF 5,829/6,174/5,767 & dec 173.6/170.6/175.1/155.7 (unanimis 1c3fb097), Hybrid GDP+DSA RAM/SSD prefix cache (6.5x/6.4x TTFT), GSM8K-25 0.960 @ 204.2 tok/s (aced0642), 5-bench 0.943 (GSM8K-100 0.990, b5abe159/87e4259e/fa14545d), Layout A PM 0.949 @ 198.2 tok/s (7d8ef138/b5623d88), W4 BB 187.5."
+        notes: "Wave 5 deployed live on tatooine-pm at 1fe826d (fleetq #21319/#21324): MAGNETO_NC_EMBED_HOST=1 enabled in nemochonk-pm.sh (-768 MiB/card, raising live KV pages 1,432 -> 1,968 / +37.4% with 0 decode penalty, 178.8-216.6 tok/s), plus bounded max_pinned_fraction=0.50 & persisted SSD pin flag in NemoChonkPrefixCache. Enigma-Labz ports (8949a1c, #20984/#20986): SampledWindow T=0.7 MTP 28.0 -> 116.5 tok/s (4.16x), Tekken system-prompt pinning 2,461t TTFT 445.1 -> 119.4ms (3.73x), ContextCopy edit 248.4 -> 314.5 tok/s, 1-pass sampled DSA cutoff 16K dec 150.1 tok/s. Phase 2 Waves 5-6 (c57df82): HTTP localeval PF 5,829/6,174/5,767 & dec 173.6/170.6/175.1/155.7 (unanimis 1c3fb097), Hybrid GDP+DSA RAM/SSD prefix cache (6.5x/6.4x TTFT), GSM8K-25 0.960 @ 204.2 tok/s (aced0642), 5-bench 0.943 (GSM8K-100 0.990, b5abe159/87e4259e/fa14545d), Layout A PM 0.949 @ 198.2 tok/s (7d8ef138/b5623d88), W4 BB 187.5."
       dynamo:
         status: supported
         quants: ["MXFP4-MoE+BF16-trunk", "BF16-KV"]
@@ -142,9 +142,9 @@ models:
         betterbench_tok_s: null
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "c671144"
+        last_verified_commit: "557b18b"
         blockers: []
-        notes: "Wave 5 landed at c671144 on top of nc95b-v1.0.0 (ca6a1c0..25504a4): wired armature::cache::RecurrentPrefixCache (L1 RAM + L2 F_NOCACHE SSD page-aligned 256-tok NcStatePool GDP state + GDP conv + DSA KV/Indexer snapshots, leading_system_tokens >= 1024 system-prompt auto-pinning, /server_info ssd_cache_on, /metrics hit counters), batched-MTP c > 1 regression bypass guard (disables MTP when active_decode_seqs > 1 to avoid c=4 29.7 vs 32.8 tok/s slowdown and resumes MTP at c=1), and single-request T > 0 MTP speculative rejection sampling via armature::cache::SampledWindow + strict u*q < p && p > 0 spec_reject_step (0-bit greedy parity preserved; test_nc_wave5 100% PASS). M5 Max v1.0.0 official localeval (fleetq #20905): --spec mtp -k 3 dec 43.8 (72.2 pk, 79.9 max) / 41.3 / 36.3 / 38.1 tok/s, PF 213*/359*(399 marg)/357/343 (unanimis 85194c3e); --spec off dec 36.8/34.1/29.7/29.4, c=4 32.8 (unanimis 31b898cf); GSM8K-25 0.960 (24/25, 0 trunc) @ 49.1 tok/s (unanimis 71292c1f)."
+        notes: "Wave 5 landed at 557b18b on top of nc95b-v1.0.0 (ca6a1c0..25504a4): wired armature::cache::RecurrentPrefixCache (L1 RAM + L2 F_NOCACHE SSD page-aligned 256-tok NcStatePool GDP state + GDP conv + DSA KV/Indexer snapshots, leading_system_tokens >= 1024 system-prompt auto-pinning, /server_info ssd_cache_on, /metrics hit counters), batched-MTP c > 1 regression bypass guard (disables MTP when active_decode_seqs > 1 to avoid c=4 29.7 vs 32.8 tok/s slowdown and resumes MTP at c=1), and single-request T > 0 MTP speculative rejection sampling via armature::cache::SampledWindow + strict u*q < p && p > 0 spec_reject_step (0-bit greedy parity preserved; test_nc_wave5 100% PASS). M5 Max v1.0.0 official localeval (fleetq #20905): --spec mtp -k 3 dec 43.8 (72.2 pk, 79.9 max) / 41.3 / 36.3 / 38.1 tok/s, PF 213*/359*(399 marg)/357/343 (unanimis 85194c3e); --spec off dec 36.8/34.1/29.7/29.4, c=4 32.8 (unanimis 31b898cf); GSM8K-25 0.960 (24/25, 0 trunc) @ 49.1 tok/s (unanimis 71292c1f)."
       stator:
         status: supported
         quants: ["E32-INT4g32+FP8-trunk+MXFP4-MoE", "FP8-trunk+MXFP4-MoE", "MXFP4-MoE+BF16-trunk", "FP8-KV", "BF16-KV"]
@@ -152,9 +152,9 @@ models:
         betterbench_tok_s: null
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "b6be56e"
+        last_verified_commit: "8a543fd"
         blockers: ["spark2 /mnt/models NFS mount wedged (SPARK2_NFS_HUNG; workaround: local .worktrees/nc-models)"]
-        notes: "Waves 2-5 complete & live verified on sm_121a 1x GB10 TP=1 and 2x GB10 TP=2 4-HCA RoCEv2 (9eeeeab/7f7baef/ff89345/b6be56e, fleetq #21270/#21275/#21312/#21313/#21329: 0 warnings, tcgen05=0, ALL_STACK_0_LOCAL_0, 68/68 ctest PASS, 3/3 live T=0 exact 0-bit off==mtp on TP=1 & TP=2): Wave 2 added default load-time E32 INT4-g32+FP8 trunk quant + fused single-CUDA-graph MTP (TP=1 E32: 55.0 off / 66.8 MTP3, GSM8K-25 0.960 @ 71.2 tok/s, 0828f483/6f9a03a0/48b32f81; TP=2 E32: 89.4 off / 115.5 MTP3, GSM8K-25 0.960 @ 120.0 tok/s, d5e7eb6c/5c20139d/b8a15ced). Wave 3+4 (ff89345) added kBM=128x128x32 grouped MoE MMA prefill, Tensor Core Flash-MQA DSA (9.7x) + BT=16 WY GDP prefill (3.0x), 2-bit MTP lm_head screener (2.1x), REG:82 INT4 GEMV, and CUDA-Graphed continuous batching + ragged batched prefill: live TP=1 E32 --spec off 54.6/55.4/54.6/54.0, 4K PF 3,297 (marg 4,143), C=4 98.2 (a398d6bb) & --spec mtp -k 3 dec 75.9/66.2/69.2/64.8 (pk 127.0), C=4 105.9 tok/s, GSM8K-25 0.960 @ 76.8 tok/s (515c20c2/3a1ece4c); live TP=2 E32 --spec off 89.5/88.8/86.6/84.9, 4K PF 4,757 (marg 5,508), C=4 160.4 (ffbbe7c9) & --spec mtp -k 3 dec 125.7/110.2/117.1/118.9 (pk 273.6), C=4 169.9 tok/s, GSM8K-25 0.960 @ 127.5 tok/s / 39.3s (fe9208dc/ee8df266). Wave 5 (b6be56e) wired RecurrentPrefixCache (L1 RAM + L2 SSD + leading_system_tokens >= 1024 pinning + boundary h_final) and TP=1/TP=2 T > 0 SampledWindow MTP."
+        notes: "Waves 2-5 complete & live verified on sm_121a 1x GB10 TP=1 and 2x GB10 TP=2 4-HCA RoCEv2 (9eeeeab/7f7baef/ff89345/8a543fd, fleetq #21270/#21275/#21312/#21313/#21329: 0 warnings, tcgen05=0, ALL_STACK_0_LOCAL_0, 68/68 ctest PASS, 3/3 live T=0 exact 0-bit off==mtp on TP=1 & TP=2): Wave 2 added default load-time E32 INT4-g32+FP8 trunk quant + fused single-CUDA-graph MTP (TP=1 E32: 55.0 off / 66.8 MTP3, GSM8K-25 0.960 @ 71.2 tok/s, 0828f483/6f9a03a0/48b32f81; TP=2 E32: 89.4 off / 115.5 MTP3, GSM8K-25 0.960 @ 120.0 tok/s, d5e7eb6c/5c20139d/b8a15ced). Wave 3+4 (ff89345) added kBM=128x128x32 grouped MoE MMA prefill, Tensor Core Flash-MQA DSA (9.7x) + BT=16 WY GDP prefill (3.0x), 2-bit MTP lm_head screener (2.1x), REG:82 INT4 GEMV, and CUDA-Graphed continuous batching + ragged batched prefill: live TP=1 E32 --spec off 54.6/55.4/54.6/54.0, 4K PF 3,297 (marg 4,143), C=4 98.2 (a398d6bb) & --spec mtp -k 3 dec 75.9/66.2/69.2/64.8 (pk 127.0), C=4 105.9 tok/s, GSM8K-25 0.960 @ 76.8 tok/s (515c20c2/3a1ece4c); live TP=2 E32 --spec off 89.5/88.8/86.6/84.9, 4K PF 4,757 (marg 5,508), C=4 160.4 (ffbbe7c9) & --spec mtp -k 3 dec 125.7/110.2/117.1/118.9 (pk 273.6), C=4 169.9 tok/s, GSM8K-25 0.960 @ 127.5 tok/s / 39.3s (fe9208dc/ee8df266). Wave 5 (8a543fd) wired RecurrentPrefixCache (L1 RAM + L2 SSD + leading_system_tokens >= 1024 pinning + boundary h_final) and TP=1/TP=2 T > 0 SampledWindow MTP."
 
   - id: muse-glimmer-1.5-30b
     display_name: "Muse-Glimmer-1.5-30B"
@@ -166,9 +166,9 @@ models:
         betterbench_tok_s: 91.0
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "6fd62d3"
+        last_verified_commit: "1fe826d"
         blockers: []
-        notes: "Phase 3 complete at 7bc3959 (#20878-#20886) + Enigma-Labz T>0 16-node draft tree & --spec-k 15 CLI fix at 8949a1c (#20986-#20995: T=0 100% bitwise parity, T=0.7 code HTTP 22.3 -> 31.6 tok/s +41.7%), verified through Wave 5 6fd62d3 (0 warnings, 5,852/5,852 PRIV=0, 13/13 CPU ctest PASS): fused BM=128x64x64 NVFP4->BF16 WMMA prefill + BM=64x32 Dh=128 BF16-WMMA FlashAttention, wave32 Split-KV GQA (0-bit R=1==R=16) + Split-KV DFlash-2 + TP=2 P2P Top-16 pack/merge, paired single-device HipGraph, contract_check.py 8/8 PASS. Live 2x R9700 TP=2 + DFlash-2 k=15: BetterBench v26.12.2.2 91.0 tok/s combined median (TTFT p50 147ms, file_edit 113.5, summ 108.2, math 105.1, code 102.5); official localeval speed (unanimis b206cf82) dec 172.8 / 80.5 / 52.6 / 47.4 tok/s (pk 416.7), PF 1,826 (2,404 marg) / 1,960 (2,005 marg) / 1,936 tok/s; GSM8K-25 (unanimis d85bb65a) 0.960 (24/25 @ 158.5 tok/s)."
+        notes: "Phase 3 complete at 7bc3959 (#20878-#20886) + Enigma-Labz T>0 16-node draft tree & --spec-k 15 CLI fix at 8949a1c (#20986-#20995: T=0 100% bitwise parity, T=0.7 code HTTP 22.3 -> 31.6 tok/s +41.7%), verified through Wave 5 1fe826d (0 warnings, 5,852/5,852 PRIV=0, 13/13 CPU ctest PASS): fused BM=128x64x64 NVFP4->BF16 WMMA prefill + BM=64x32 Dh=128 BF16-WMMA FlashAttention, wave32 Split-KV GQA (0-bit R=1==R=16) + Split-KV DFlash-2 + TP=2 P2P Top-16 pack/merge, paired single-device HipGraph, contract_check.py 8/8 PASS. Live 2x R9700 TP=2 + DFlash-2 k=15: BetterBench v26.12.2.2 91.0 tok/s combined median (TTFT p50 147ms, file_edit 113.5, summ 108.2, math 105.1, code 102.5); official localeval speed (unanimis b206cf82) dec 172.8 / 80.5 / 52.6 / 47.4 tok/s (pk 416.7), PF 1,826 (2,404 marg) / 1,960 (2,005 marg) / 1,936 tok/s; GSM8K-25 (unanimis d85bb65a) 0.960 (24/25 @ 158.5 tok/s)."
       dynamo:
         status: supported
         quants: ["NVFP4"]
@@ -176,9 +176,9 @@ models:
         betterbench_tok_s: 21.1
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "c671144"
+        last_verified_commit: "557b18b"
         blockers: []
-        notes: "mg15-v1.0.0 complete (490a435: BB 21.1, GSM8K-25 thinking=on 0.960 @ 45.0 tok/s, unanimis 800ec5d1); Armature Wave 3 (5600085, fleetq #20555) contract_check 8/8 PASS (enable_thinking=false reasoning_tokens=0); verified through Wave 5 c671144 (0 warnings, 565 kernel prefixes OK; 32/32 full ctest incl. 4/4 muse_glimmer suites PASS at 25504a4 with zero muse_glimmer model changes since)."
+        notes: "mg15-v1.0.0 complete (490a435: BB 21.1, GSM8K-25 thinking=on 0.960 @ 45.0 tok/s, unanimis 800ec5d1); Armature Wave 3 (5600085, fleetq #20555) contract_check 8/8 PASS (enable_thinking=false reasoning_tokens=0); verified through Wave 5 557b18b (0 warnings, 565 kernel prefixes OK; 32/32 full ctest incl. 4/4 muse_glimmer suites PASS at 25504a4 with zero muse_glimmer model changes since)."
       stator:
         status: supported
         quants: ["NVFP4", "MXF4-prefill-T1", "MXF4-verify-T2"]
@@ -186,9 +186,9 @@ models:
         betterbench_tok_s: 84.0
         gsm8k: 0.98
         last_verified: "2026-12-28"
-        last_verified_commit: "b6be56e"
+        last_verified_commit: "8a543fd"
         blockers: ["spark2 /mnt/models NFS mount wedged (SPARK2_NFS_HUNG; workaround: local .worktrees/mg-models)"]
-        notes: "Waves G11-G13 live 2-node TP=2 verified (52c6030, fleetq #20847/#20848; verified through Wave 5 b6be56e: 0 warnings, 68/68 ctest PASS on spark1, no muse_glimmer model-code changes since 52c6030; 25/25 mg_|collective_roce ctest PASS, STACK:0 LOCAL:0, T=0 3/3 exact with STATOR_NO_MG_TREE_ATTN_MMA=1): 10-pass BetterBench 84.0 tok/s (update p50 51.8-52.0ms, -2.1ms/step vs G10; TTFT p50 203ms), localeval speed 1K/4K/8K/16K/32K PF 3,070/3,699/3,733/3,799/3,683 tok/s (32K TTFT 9.03s, unanimis 6a0ee0bd; opt-in chunk=4096 e1946da1), 4-HCA RoCE CTA cap=4 65.81us (-3.21us/AR); adaptive R=16/32 demoted to opt-in (79.6 vs 84.0 tok/s). Prior G10 (7e22283, #20506) 5-pass BB 89.80 (default 81.65) & GSM8K-50 0.980 (49/50); Armature Wave 3 (b163300, #20557) contract_check 8/8 PASS."
+        notes: "Waves G11-G13 live 2-node TP=2 verified (52c6030, fleetq #20847/#20848; verified through Wave 5 8a543fd: 0 warnings, 68/68 ctest PASS on spark1, no muse_glimmer model-code changes since 52c6030; 25/25 mg_|collective_roce ctest PASS, STACK:0 LOCAL:0, T=0 3/3 exact with STATOR_NO_MG_TREE_ATTN_MMA=1): 10-pass BetterBench 84.0 tok/s (update p50 51.8-52.0ms, -2.1ms/step vs G10; TTFT p50 203ms), localeval speed 1K/4K/8K/16K/32K PF 3,070/3,699/3,733/3,799/3,683 tok/s (32K TTFT 9.03s, unanimis 6a0ee0bd; opt-in chunk=4096 e1946da1), 4-HCA RoCE CTA cap=4 65.81us (-3.21us/AR); adaptive R=16/32 demoted to opt-in (79.6 vs 84.0 tok/s). Prior G10 (7e22283, #20506) 5-pass BB 89.80 (default 81.65) & GSM8K-50 0.980 (49/50); Armature Wave 3 (b163300, #20557) contract_check 8/8 PASS."
 
   - id: deepseek-v41
     display_name: "DeepSeek-V4.1"
@@ -220,9 +220,9 @@ models:
         betterbench_tok_s: null
         gsm8k: 0.96
         last_verified: "2026-12-28"
-        last_verified_commit: "b6be56e"
+        last_verified_commit: "8a543fd"
         blockers: ["spark2 /mnt/models NFS mount wedged (SPARK2_NFS_HUNG; workaround: local .worktrees/dsv41-models/rank1.stator staged in fleetq #21314)"]
-        notes: "dsv41-opt Wave 1-2C merged to main at 6db9a93 (fleetq #20559/#20561: 0 warnings, 3/3 deepseek_v41 GPU ctest + 62/63 full suite PASS on spark1; prior live TP=2 Wave 1-2C GSM8K 0.960 / IFEval 0.960, 32K PF 1,992 tok/s, unanimis 72b68c83/12f490c1). Wave 5 (b6be56e, fleetq #21314/#21329): staged rank1.stator (92,423,159,808 B / 86.08 GiB) onto spark2:/home/nvidia/code/stator/.worktrees/dsv41-models/rank1.stator local NVMe, pruned stale .worktrees/dsv41-run/, and verified 68/68 ctest PASS on spark1."
+        notes: "dsv41-opt Wave 1-2C merged to main at 6db9a93 (fleetq #20559/#20561: 0 warnings, 3/3 deepseek_v41 GPU ctest + 62/63 full suite PASS on spark1; prior live TP=2 Wave 1-2C GSM8K 0.960 / IFEval 0.960, 32K PF 1,992 tok/s, unanimis 72b68c83/12f490c1). Wave 5 (8a543fd, fleetq #21314/#21329): staged rank1.stator (92,423,159,808 B / 86.08 GiB) onto spark2:/home/nvidia/code/stator/.worktrees/dsv41-models/rank1.stator local NVMe, pruned stale .worktrees/dsv41-run/, and verified 68/68 ctest PASS on spark1."
 
 api_surface:
   - contract: "/v1/models"
@@ -252,7 +252,7 @@ api_surface:
       magneto: pass
       dynamo: pass
       stator: pass
-    notes: "stator fixed tp_size=2 reporting in 73a81da; dynamo (c671144) and stator (b6be56e) report ssd_cache_on for NemoChonk RecurrentPrefixCache."
+    notes: "stator fixed tp_size=2 reporting in 73a81da; dynamo (557b18b) and stator (8a543fd) report ssd_cache_on for NemoChonk RecurrentPrefixCache."
   - contract: "/metrics"
     kind: http
     cells:
@@ -280,7 +280,7 @@ api_surface:
       magneto: pass
       dynamo: pass
       stator: pass
-    notes: "dynamo fixed Muse-Glimmer enable_thinking=false in 3ffa185; stator adopted armature muse_glimmer_template.cpp (#20488); armature d27bcb1..e649bca fixed inkling2 empty-thought <|message_model|><|content_text|> prefill (verified live 8/8 PASS with reasoning_tokens: 0 on magneto inkling-2-mini at 6fd62d3 in fleetq #21324)."
+    notes: "dynamo fixed Muse-Glimmer enable_thinking=false in 3ffa185; stator adopted armature muse_glimmer_template.cpp (#20488); armature d27bcb1..e649bca fixed inkling2 empty-thought <|message_model|><|content_text|> prefill (verified live 8/8 PASS with reasoning_tokens: 0 on magneto inkling-2-mini at 1fe826d in fleetq #21324)."
 
 shared_lessons:
   - id: magneto-p33-no-head-screen
@@ -354,4 +354,4 @@ shared_lessons:
     engines: ["dynamo"]
     unanimis_id: "85194c3e-c67c-45c0-acd9-e5442806d8b1"
     do_not_retry: true
-    summary: "On M5 Max NAX, running NemoChonk MTP depth=3 across c=4 concurrent sequences regressed aggregate decode to 29.7 tok/s vs 32.8 tok/s spec-off (and 43.8 tok/s c=1 MTP); bypass MTP whenever active_decode_seqs > 1 (c671144) until batched NAX MoE/draft kernels exist."
+    summary: "On M5 Max NAX, running NemoChonk MTP depth=3 across c=4 concurrent sequences regressed aggregate decode to 29.7 tok/s vs 32.8 tok/s spec-off (and 43.8 tok/s c=1 MTP); bypass MTP whenever active_decode_seqs > 1 (557b18b) until batched NAX MoE/draft kernels exist."
